@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundation of finance excel sheet</title>
+<style>
+/* VOICE: the user's own spreadsheet tab, reproduced cell for cell — plain, dense, exact.
+   IDEA: a spreadsheet window (title, menus, toolbar, name box + fx bar, grid, sheet tabs) showing the "Question Reader" tab.
+   PICTURE: the live sheet: yellow question box, navy section bands, values, green answer cells.
+   COLOUR and TYPE: white sheet, #e2e3e3 gridlines, #f8f9fa headers; navy #1F3864 bands, yellow #FFFF00 input, #FFF2CC correction cells, #E2EFDA answers; Arial 10pt like the sheet.
+   LAYOUT: window chrome fixed, grid scrolls; columns A–L, row numbers, frozen header row. */
+:root{color-scheme:light;--ink:#000;--mute:#5f6368;--gl:#e2e3e3;--hd:#f8f9fa;--hdl:#c0c0c0;--sel:#1a73e8;--hsel:#d3e3fd;--navy:#1F3864;--yel:#FFFF00;--corr:#FFF2CC;--ans:#E2EFDA;--blue:#0000FF;--chrome:#f9fbfd}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.25 Arial,Helvetica,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="data:image/png;base64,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">
+</head>
+<body>
+<style>
+.top{background:#f9fbfd;padding:8px 16px 4px;display:flex;gap:10px;align-items:center;flex:none}
+.logo{width:40px;height:auto;max-height:36px;object-fit:contain;flex:none;image-rendering:auto}
+.tline{display:flex;align-items:center;gap:8px}.dname{font-size:18px;line-height:24px;color:#1f1f1f}
+.tline .mini{color:#444746;display:inline-grid;place-items:center;width:24px;height:24px}
+.menus{display:flex;gap:0;font-size:14px;flex-wrap:wrap;position:relative}
+.menus>button{border:0;background:transparent;padding:2px 7px;border-radius:4px;cursor:default;color:#1f1f1f}
+.menus>button:hover,.menus>button[aria-expanded=true]{background:#e8eaed}
+.menus>button.fn{cursor:pointer}
+.drop{position:absolute;top:24px;left:0;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.25);padding:6px 0;min-width:270px;z-index:20}
+.drop button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:8px 18px;font-size:14px;cursor:pointer;min-height:36px}
+.drop button:hover{background:#f1f3f4}.drop small{color:#5f6368;margin-left:auto}
+.right{margin-left:auto;display:flex;align-items:center;gap:14px;color:#444746}
+.right .ib{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%}
+.share{display:flex;align-items:center;gap:8px;background:#c2e7ff;color:#001d35;border-radius:20px;padding:0 16px;height:38px;font-weight:500;font-size:14px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#e8eaed;color:#5f6368;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px #c7c7c7}
+.tool{background:#edf2fa;margin:4px 12px 6px;border-radius:24px;padding:3px 10px;display:flex;align-items:center;gap:2px;flex:none;overflow-x:auto;color:#444746}
+.tool .i{min-width:28px;height:28px;display:inline-grid;place-items:center;border-radius:4px;font-size:13px;flex:none;color:#444746}
+.tool .t{font-size:13px;padding:0 5px;flex:none}
+.tool .sep{width:1px;height:20px;background:#c7c7c7;margin:0 5px;flex:none}
+.tool .box{border:1px solid #747775;border-radius:4px;padding:2px 7px;font-size:13px;flex:none;background:#fff}
+.tool .dd{font-size:13px;flex:none;padding:0 4px;display:flex;align-items:center;gap:6px}
+.tool .dd2{display:inline-flex;align-items:center;gap:0;padding:0 2px}
+.tool .dd::after{content:"";border:4px solid transparent;border-top-color:#444746;margin-top:4px}
+.tool select{border:1px solid #c7c7c7;border-radius:4px;background:#fff;height:28px;padding:0 6px;font-size:13px;max-width:220px;flex:none;margin-left:6px}
+.tool select:focus-visible,.menus button:focus-visible,.drop button:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+.colbar{display:inline-block;width:16px;height:3px;margin-top:-4px}
+.fbar{display:grid;grid-template-columns:96px 34px minmax(0,1fr);border-top:1px solid var(--gl);border-bottom:1px solid var(--gl);height:28px;flex:none;background:#fff}
+.nbox{padding:5px 10px;border-right:1px solid var(--gl);display:flex;justify-content:space-between;font-size:13px}.nbox::after{content:"▾";color:var(--mute)}
+.fxi{display:grid;place-items:center;color:var(--mute);font:italic 14px Georgia,serif;border-right:1px solid var(--gl)}
+.fval{padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+@media(max-width:700px){.right .ib,.right .share span{display:none}.tline .mini{display:none}}
+</style>
+<div class="top">
+  <img class="logo" src="data:image/png;base64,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" alt="" aria-hidden="true">
+  <div>
+    <div class="tline"><span class="dname" id="dname">Foundation of finance excel sheet</span><span class="mini"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="m12 15.39-3.76 2.27.99-4.28-3.32-2.88 4.38-.37L12 6.09l1.71 4.04 4.38.37-3.32 2.88.99 4.28M22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.45 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03z"/></svg></span><span class="mini"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20 18H4V8h16zM12 6l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16c1.11 0 2-.89 2-2V8a2 2 0 0 0-2-2zm-1 8v-2h4V9l4 4-4 4v-3z"/></svg></span><span class="mini"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13 19c0 .34.04.67.09 1H6.5c-1.5 0-2.81-.5-3.89-1.57C1.54 17.38 1 16.09 1 14.58q0-1.95 1.17-3.48C3.34 9.57 4 9.43 5.25 9.15c.42-1.53 1.25-2.77 2.5-3.72S10.42 4 12 4c1.95 0 3.6.68 4.96 2.04S19 9.05 19 11c1.15.13 2.1.63 2.86 1.5.51.57.84 1.21 1 1.92A5.9 5.9 0 0 0 19 13h-2v-2c0-1.38-.5-2.56-1.46-3.54C14.56 6.5 13.38 6 12 6s-2.56.5-3.54 1.46C7.5 8.44 7 9.62 7 11h-.5c-.97 0-1.79.34-2.47 1.03-.69.68-1.03 1.5-1.03 2.47s.34 1.79 1.03 2.5c.68.66 1.5 1 2.47 1h6.59c-.05.33-.09.66-.09 1m4.75.43-1.59-1.59L15 19l2.75 3 4.75-4.75-1.16-1.41z"/></svg></span></div>
+    <div class="menus" id="menus">
+      <button class="fn" id="mFile" aria-haspopup="true" aria-expanded="false">File</button><button tabindex="-1">Edit</button><button tabindex="-1">View</button><button class="fn" id="mInsert" aria-haspopup="true" aria-expanded="false">Insert</button><button tabindex="-1">Format</button><button tabindex="-1">Data</button><button tabindex="-1">Tools</button><button tabindex="-1">Extensions</button><button tabindex="-1">Help</button>
+      <div class="drop" id="dFile" hidden><button id="openWb">Open workbook (.xlsx)…<small>adds its sheets as tabs</small></button><button id="closeWb">Remove uploaded workbook</button><button id="clear">Clear the question</button></div>
+      <div class="drop" id="dInsert" hidden style="left:130px"><button id="insSample">Sample question…</button></div>
+    </div>
+  </div>
+  <div class="right" aria-hidden="true"><span class="ib"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span><span class="ib"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M9 22a1 1 0 0 1-1-1v-3H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6.1l-3.7 3.71c-.2.19-.45.29-.7.29zm1-6v3.08L13.08 16H20V4H4v12z"/></svg></span><span class="ib"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M15 8v8H5V8zm1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1"/></svg><small style="font-size:9px">▼</small></span><span class="share"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 17a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2 2 2 0 0 1-2 2m6 3V10H6v10zm0-12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10c0-1.11.89-2 2-2h1V6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3"/></svg><span>Share</span></span><span class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg></span></div>
+</div>
+<div class="tool">
+  <span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M18.4 10.6C16.55 9 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16a8 8 0 0 1 7.6-5.5c1.95 0 3.73.72 5.12 1.88L13 16h9V7z"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M18 3H6v4h12m1 5a1 1 0 0 1-1-1 1 1 0 0 1 1-1 1 1 0 0 1 1 1 1 1 0 0 1-1 1m-3 7H8v-5h8m3-6H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M18 4V3a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6h1v4H9v11a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-9h8V4z"/></svg></span><span class="t dd2">100%<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span><span class="sep"></span><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M7 15h2c0 1.08 1.37 2 3 2s3-.92 3-2c0-1.1-1.04-1.5-3.24-2.03C9.64 12.44 7 11.78 7 9c0-1.79 1.47-3.31 3.5-3.82V3h3v2.18C15.53 5.69 17 7.21 17 9h-2c0-1.08-1.37-2-3-2s-3 .92-3 2c0 1.1 1.04 1.5 3.24 2.03C14.36 11.56 17 12.22 17 15c0 1.79-1.47 3.31-3.5 3.82V21h-3v-2.18C8.47 18.31 7 16.79 7 15"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="m18.5 3.5-15 15 2 2 15-15M7 4a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m10 10a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="m12 17 3 3v-2h6v-2h-6v-2zM9 5a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3 3 3 0 0 1-3-3V8a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1 1 1 0 0 0 1-1V8a1 1 0 0 0-1-1m-5 5a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="m22 17-3 3v-2h-6v-2h6v-2zM9 5a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3 3 3 0 0 1-3-3V8a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1 1 1 0 0 0 1-1V8a1 1 0 0 0-1-1m7-2a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3 3 3 0 0 1-3-3V8a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1 1 1 0 0 0 1-1V8a1 1 0 0 0-1-1M4 12a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1"/></svg></span><span class="t">123</span><span class="sep"></span><span class="t dd2" style="min-width:90px;justify-content:space-between">Arial<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span><span class="sep"></span><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M19 13H5v-2h14z"/></svg></span><span class="box">11</span><span class="i"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg></span><span class="sep"></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 15.5H10v-3h3.5A1.5 1.5 0 0 1 15 14a1.5 1.5 0 0 1-1.5 1.5m-3.5-9h3A1.5 1.5 0 0 1 14.5 8 1.5 1.5 0 0 1 13 9.5h-3m5.6 1.29c.97-.68 1.65-1.79 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.1 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7.2 9.8c-1.2-2.3.5-5 2.9-5.5 3.1-1 7.6.4 7.5 4.2h-3c0-.3-.1-.6-.1-.8-.2-.6-.6-.9-1.2-1.1-.8-.3-2.1-.2-2.8.3C9 8.2 10.4 9.5 12 10H7.4c-.1-.1-.1-.2-.2-.2M21 13v-2H3v2h9.6c.2.1.4.1.6.2.6.3 1.1.5 1.3 1.1.1.4.2.9 0 1.3-.2.5-.6.7-1.1.9-1.8.5-4-.2-3.9-2.4h-3c-.1 2.6 2.1 4.4 4.5 4.7 3.8.8 8.3-1.6 6.3-5.9z"/></svg></span><span class="i" style="position:relative"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M9.62 12 12 5.67 14.37 12M11 3 5.5 17h2.25l1.12-3h6.25l1.13 3h2.25L13 3z"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M19 11.5s-2 2.17-2 3.5a2 2 0 0 0 2 2 2 2 0 0 0 2-2c0-1.33-2-3.5-2-3.5M5.21 10 10 5.21 14.79 10m1.77-1.06L7.62 0 6.21 1.41l2.38 2.38-5.15 5.15c-.59.56-.59 1.53 0 2.12l5.5 5.5c.29.29.68.44 1.06.44s.77-.15 1.06-.44l5.5-5.5c.59-.59.59-1.56 0-2.12"/></svg></span><span class="sep"></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M19 11h-6V5h6m0 14h-6v-6h6m-8-2H5V5h6m0 14H5v-6h6m-8 8h18V3H3z"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M5 10H3V4h8v2H5zm14 8h-6v2h8v-6h-2zM5 18v-4H3v6h8v-2zM21 4h-8v2h6v4h2zM8 13v2l3-3-3-3v2H3v2zm8-2V9l-3 3 3 3v-2h5v-2z"/></svg></span><span class="sep"></span><span class="i dd2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M3 3h18v2H3zm0 4h12v2H3zm0 4h18v2H3zm0 4h12v2H3zm0 4h18v2H3z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span><span class="i dd2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M16 13h-3V3h-2v10H8l4 4zM4 19v2h16v-2z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span><span class="i dd2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7 21H5V3h2zm7-18h-2v6h2zm0 12h-2v6h2zm5-3-3-3v2H9v2h7v2z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span><span class="i dd2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="m20.5 18-3 3v-2H5v-2h12.5v-2zm-10.37-8h3.75L12 4.97zm2.62-7 4.75 11h-2.08l-.92-2.19h-5L8.58 14H6.5l4.75-11z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span><span class="sep"></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M9 22a1 1 0 0 1-1-1v-3H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6.1l-3.7 3.71c-.2.19-.45.29-.7.29zm1-6v3.08L13.08 16H20V4H4v12zm1-10h2v3h3v2h-3v3h-2v-3H8V9h3z"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2zm2 2H5V5h14v14.1M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M6 13h12v-2H6M3 6v2h18V6M10 18h4v-2h-4z"/></svg></span><span class="i dd2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m0 4v4h6V8zm8 0v4h6V8zm-8 6v4h6v-4zm8 0v4h6v-4z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span><span class="i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M18 6H8.83l6 6-6 6H18v2H6v-2l6-6-6-6V4h12z"/></svg></span>
+  <select id="sample" aria-label="Load a sample question"></select>
+  <span class="i" style="margin-left:auto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></span>
+</div>
+<div class="fbar"><div class="nbox" id="namebox">B4</div><div class="fxi">fx</div><div class="fval" id="fval"></div></div>
+<input type="file" id="file" accept=".xlsx,.xlsm" hidden>
+<style>
+.wrap{flex:1;overflow:auto;position:relative}
+table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:1460px}
+.g col.rh{width:46px}.g col.A{width:236px}.g col.B{width:128px}.g col.C{width:330px}.g col.D{width:110px}.g col.E{width:110px}.g col.F{width:22px}.g col.G{width:100px}.g col.H{width:100px}.g col.x{width:66px}
+.g th{position:sticky;top:0;z-index:3;background:var(--hd);border-right:1px solid var(--hdl);border-bottom:1px solid var(--hdl);font-weight:400;color:var(--mute);font-size:11px;height:20px}
+.g th.on{background:var(--hsel);color:#000;font-weight:700}
+.g th.c0{left:0;z-index:4}
+.g td{border-right:1px solid var(--gl);border-bottom:1px solid var(--gl);height:21px;padding:2px 3px;vertical-align:bottom;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.g td.rn{position:sticky;left:0;z-index:2;background:var(--hd);border-right:1px solid var(--hdl);color:var(--mute);text-align:center;font-size:11px;padding:0}
+.g td.rn.on{background:var(--hsel);color:#000;font-weight:700}
+.g td.c{cursor:cell;position:relative}
+.g td.sel{outline:2px solid var(--sel);outline-offset:-2px;z-index:1}
+.g td.sel::after{content:"";position:absolute;right:-2px;bottom:-2px;width:6px;height:6px;background:var(--sel);border:1px solid #fff;border-radius:50%}
+.t1{font-size:17px;font-weight:700;color:var(--navy)}
+.it{font-style:italic;font-size:11px;color:#404040}
+.b{font-weight:700}.r{text-align:right}.top-a{vertical-align:top!important}.wr{white-space:normal!important}
+.navy td.c{background:var(--navy);color:#fff;font-weight:700;border-right-color:var(--navy)}
+.lband td.c{background:#D9E1F2;font-weight:700}
+.dn{color:var(--navy);font-weight:700;font-size:14px}
+.blue{color:var(--blue)}
+.grey{color:#595959;font-size:12px}
+td.qbox{padding:0;background:var(--yel);vertical-align:top;outline:1px solid #f4cc00;outline-offset:-1px}
+td.qbox textarea{width:100%;height:100%;min-height:66px;border:0;background:transparent;resize:none;padding:3px 4px;color:var(--blue);font-size:14px;line-height:1.3;display:block}
+td.qbox textarea:focus{outline:2px solid var(--sel);outline-offset:-2px}
+td.corr{padding:0;background:var(--corr)}
+td.corr input,td.corr select{width:100%;height:20px;border:0;background:transparent;padding:0 4px;color:var(--blue);font-size:13px;text-align:right}
+td.corr select{text-align:left;cursor:pointer}
+td.corr input:focus,td.corr select:focus{outline:2px solid var(--sel);outline-offset:-2px}
+td.ans{background:var(--ans);color:var(--navy);font-weight:700;font-size:15px;text-align:right}
+td.ansl{background:var(--ans);color:var(--navy);font-weight:700;font-size:15px}
+code.f{font:12px Consolas,"Roboto Mono",monospace;color:#595959}
+</style>
+<div class="wrap" id="wrap">
+<table class="g" id="g" aria-label="Question Reader sheet">
+  <colgroup><col class="rh"><col class="A"><col class="B"><col class="C"><col class="D"><col class="E"><col class="F"><col class="G"><col class="H"><col class="x"><col class="x"><col class="x"><col class="x"></colgroup>
+  <thead><tr><th class="c0"></th><th data-c="A">A</th><th data-c="B">B</th><th data-c="C">C</th><th data-c="D">D</th><th data-c="E">E</th><th data-c="F">F</th><th data-c="G">G</th><th data-c="H">H</th><th data-c="I">I</th><th data-c="J">J</th><th data-c="K">K</th><th data-c="L">L</th></tr></thead>
+  <tbody id="head"></tbody>
+  <tbody id="grid"></tbody>
+</table>
+<table class="g w" id="w" hidden aria-label="Workbook sheet"></table>
+</div>
+
+<style>
+.g.w td{font-family:Arial,Helvetica,sans-serif}
+.g.w.nogrid td.c{border-color:transparent}
+.g.w td.ov{overflow:visible;text-overflow:clip;position:relative;z-index:1}
+.g.w td.lnk{color:#1155cc;text-decoration:underline;cursor:pointer}
+.g.w td.ed{padding:0}
+.g.w td.ed input{width:100%;height:100%;border:0;padding:0 3px;font:inherit;background:#fff;outline:2px solid var(--sel);outline-offset:-2px}
+.g.w select{width:100%;border:0;background:transparent;font:inherit;height:20px;cursor:pointer}
+.sheets{display:flex;align-items:center;gap:2px;background:var(--chrome);border-top:1px solid var(--gl);height:38px;padding:0 8px;flex:none;font-size:14px;overflow-x:auto}
+.sheets .i{width:30px;text-align:center;color:var(--mute);flex:none}
+.sheets button{border:0;background:transparent;padding:6px 16px;border-radius:4px 4px 0 0;cursor:pointer;color:#444746;flex:none;min-height:36px}
+.sheets button[aria-selected=true]{background:#e1e9f7;color:#0b57d0;font-weight:700}
+.sbar{display:flex;justify-content:space-between;align-items:center;height:22px;padding:0 12px;font-size:12px;color:var(--mute);background:var(--chrome);flex:none;white-space:nowrap;overflow:hidden}
+</style>
+<div class="sheets"><span class="i" aria-hidden="true">+</span><span class="i" aria-hidden="true">≡</span><div id="tabs" role="tablist" aria-label="Sheets" style="display:flex;gap:2px"></div></div>
+<div class="sbar"><span id="status" role="status">Ready</span><span id="stats"></span></div>
+
+<script>
+{
+// ---------- xlsx reader + formula engine (no libraries) ----------
+const XL = (() => {
+  const td = new TextDecoder();
+  // ----- zip -----
+  async function inflate(bytes){
+    const ds = new DecompressionStream('deflate-raw');
+    const out = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+    return new Uint8Array(out);
+  }
+  async function unzip(buf){
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    let eocd = -1;
+    for(let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--){ if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; } }
+    if(eocd < 0) throw new Error('Not an .xlsx file');
+    const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+    const files = new Map();
+    for(let k = 0; k < n; k++){
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+      const off = dv.getUint32(p + 42, true);
+      const name = td.decode(u8.subarray(p + 46, p + 46 + nlen));
+      const lnl = dv.getUint16(off + 26, true), lel = dv.getUint16(off + 28, true);
+      const data = u8.subarray(off + 30 + lnl + lel, off + 30 + lnl + lel + csize);
+      files.set(name, { method, data });
+      p += 46 + nlen + elen + clen;
+    }
+    return {
+      async text(name){ const f = files.get(name); if(!f) return null; const b = f.method === 8 ? await inflate(f.data) : f.data; return td.decode(b); },
+      has: name => files.has(name)
+    };
+  }
+  const X = s => new DOMParser().parseFromString(s, 'application/xml');
+  const kids = (el, tag) => el ? [...el.children].filter(c => c.localName === tag) : [];
+  const kid = (el, tag) => kids(el, tag)[0];
+  const all = (el, tag) => el ? [...el.getElementsByTagNameNS('*', tag)] : [];
+  // ----- addresses -----
+  const colNum = s => { let n = 0; for(const ch of s.toUpperCase()) n = n * 26 + ch.charCodeAt(0) - 64; return n; };
+  const colName = n => { let s = ''; while(n > 0){ const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const parseA1 = a => { const m = /^\$?([A-Za-z]+)\$?(\d+)$/.exec(a); return m ? { r: +m[2], c: colNum(m[1]) } : null; };
+  const parseRange = s => { const [a, b] = s.split(':'); const p = parseA1(a), q = b ? parseA1(b) : p; return { r1: Math.min(p.r, q.r), c1: Math.min(p.c, q.c), r2: Math.max(p.r, q.r), c2: Math.max(p.c, q.c) }; };
+  // ----- number formats -----
+  const BUILTIN = { 0: 'General', 1: '0', 2: '0.00', 3: '#,##0', 4: '#,##0.00', 9: '0%', 10: '0.00%', 11: '0.00E+00', 14: 'm/d/yyyy', 37: '#,##0 ;(#,##0)', 38: '#,##0 ;[Red](#,##0)', 39: '#,##0.00;(#,##0.00)', 40: '#,##0.00;[Red](#,##0.00)', 49: '@' };
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmtNumber(v, code){
+    if(typeof v !== 'number') return v === null || v === undefined ? '' : (typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : (v && v.err) ? v.err : String(v));
+    if(!code || code === 'General' || code === '@'){ if(Number.isInteger(v)) return String(v); const s = String(+v.toPrecision(10)); return s.length > 12 ? v.toPrecision(8).replace(/\.?0+(e|$)/, '$1') : s; }
+    const secs = []; let cur = '', q = false;
+    for(const ch of code){ if(ch === '"') q = !q; if(ch === ';' && !q){ secs.push(cur); cur = ''; } else cur += ch; }
+    secs.push(cur);
+    let sec = secs[0], neg = false;
+    if(v < 0 && secs.length > 1){ sec = secs[1]; neg = true; }
+    else if(v === 0 && secs.length > 2) sec = secs[2];
+    sec = sec.replace(/\[[^\]]*\]/g, '');
+    if(/[dmy]{2,}/i.test(sec.replace(/"[^"]*"/g, '')) && !/[0#]/.test(sec)){ // dates
+      const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v * 864e5));
+      return sec.replace(/"([^"]*)"/g, '$1').replace(/yyyy/i, d.getUTCFullYear()).replace(/yy/i, String(d.getUTCFullYear()).slice(2)).replace(/mmmm/i, MON[d.getUTCMonth()]).replace(/mmm/i, MON[d.getUTCMonth()]).replace(/mm/i, String(d.getUTCMonth() + 1).padStart(2, '0')).replace(/dd/i, String(d.getUTCDate()).padStart(2, '0')).replace(/\bm\b/i, d.getUTCMonth() + 1).replace(/\bd\b/i, d.getUTCDate());
+    }
+    let x = neg ? Math.abs(v) : v;
+    const lit = []; sec = sec.replace(/"([^"]*)"/g, (m, t) => { lit.push(t); return '\u0001' + (lit.length - 1) + '\u0002'; }).replace(/\\(.)/g, (m, t) => { lit.push(t); return '\u0001' + (lit.length - 1) + '\u0002'; }).replace(/_./g, ' ').replace(/\*./g, '');
+    if(!/[0#?]/.test(sec)) return sec.replace(/\u0001(\d+)\u0002/g, (m, i) => lit[i]);
+    if(sec.includes('%')) x *= 100;
+    const m = /([#0?,]*)(\.([0#?]*))?(E\+0+)?/.exec(sec.slice(sec.search(/[#0?]/)));
+    const intPart = m[1] || '0', dec = (m[3] || '').length;
+    let s;
+    if(m[4]){ s = x.toExponential(dec).replace('e+', 'E+').replace(/E\+(\d)$/, 'E+0$1'); }
+    else {
+      s = Math.abs(x).toFixed(dec);
+      let [ip, dp] = s.split('.');
+      if(intPart.includes(',')) ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      if(ip === '0' && !intPart.includes('0')) ip = '';
+      s = (x < 0 && !neg && secs.length === 1 ? '-' : '') + ip + (dec ? '.' + dp : '');
+      if(x < 0 && !neg && secs.length > 1) s = '-' + s;
+    }
+    const start = sec.search(/[#0?]/); let end = start + m[0].length;
+    const out = sec.slice(0, start) + s + sec.slice(end);
+    return out.replace(/\u0001(\d+)\u0002/g, (mm, i) => lit[i]);
+  }
+  // ----- styles -----
+  function argb(el){ if(!el) return null; const rgb = el.getAttribute('rgb'); if(rgb && rgb.length >= 6) return '#' + rgb.slice(-6); const th = el.getAttribute('theme'); if(th !== null){ return ({0:'#FFFFFF',1:'#000000',2:'#E7E6E6',3:'#44546A',4:'#4472C4',5:'#ED7D31',6:'#A5A5A5',7:'#FFC000',8:'#5B9BD5',9:'#70AD47'})[th] || null; } return null; }
+  function parseStyles(doc){
+    const st = { numFmts: { ...BUILTIN }, fonts: [], fills: [], xfs: [] };
+    if(!doc) return st;
+    all(doc, 'numFmt').forEach(n => st.numFmts[n.getAttribute('numFmtId')] = n.getAttribute('formatCode'));
+    all(kid(doc.documentElement, 'fonts'), 'font').forEach(f => st.fonts.push({ b: !!kid(f, 'b') && kid(f, 'b').getAttribute('val') !== '0', i: !!kid(f, 'i') && kid(f, 'i').getAttribute('val') !== '0', u: !!kid(f, 'u'), sz: +(kid(f, 'sz')?.getAttribute('val') || 11), color: argb(kid(f, 'color')) }));
+    all(kid(doc.documentElement, 'fills'), 'fill').forEach(f => { const p = kid(f, 'patternFill'); st.fills.push(p && p.getAttribute('patternType') === 'solid' ? argb(kid(p, 'fgColor')) : null); });
+    kids(kid(doc.documentElement, 'cellXfs'), 'xf').forEach(x => { const al = kid(x, 'alignment'); st.xfs.push({ nf: st.numFmts[x.getAttribute('numFmtId') || '0'] || 'General', font: +(x.getAttribute('fontId') || 0), fill: +(x.getAttribute('fillId') || 0), wrap: al?.getAttribute('wrapText') === '1', h: al?.getAttribute('horizontal') || '', v: al?.getAttribute('vertical') || '' }); });
+    return st;
+  }
+  // ----- formula text shifting for shared formulas -----
+  function shiftFormula(f, dr, dc){
+    return f.replace(/("[^"]*")|((?:'[^']+'|[A-Za-z_][\w.]*)!)?(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\w(])/g, (m, str, sh, d1, col, d2, row) => {
+      if(str) return str;
+      const c = d1 ? col : colName(colNum(col) + dc), r = d2 ? row : String(+row + dr);
+      return (sh || '') + d1 + c + d2 + r;
+    });
+  }
+  // ----- load workbook -----
+  async function load(buf){
+    const z = await unzip(buf);
+    const wbDoc = X(await z.text('xl/workbook.xml'));
+    const rels = X(await z.text('xl/_rels/workbook.xml.rels'));
+    const target = {}; all(rels, 'Relationship').forEach(r => { let t = r.getAttribute('Target'); t = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, ''); target[r.getAttribute('Id')] = t; });
+    const ssText = await z.text('xl/sharedStrings.xml');
+    const shared = ssText ? all(X(ssText), 'si').map(si => all(si, 't').map(t => t.textContent).join('')) : [];
+    const stText = await z.text('xl/styles.xml');
+    const styles = parseStyles(stText ? X(stText) : null);
+    const names = {};
+    all(wbDoc, 'definedName').forEach(d => { if(!d.getAttribute('localSheetId')) names[d.getAttribute('name').toUpperCase()] = d.textContent; });
+    const sheets = [];
+    for(const s of all(wbDoc, 'sheet')){
+      const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+      const path = target[rid]; const doc = X(await z.text(path));
+      const sh = { name: s.getAttribute('name'), hidden: (s.getAttribute('state') || 'visible') !== 'visible', cells: new Map(), merges: [], cols: {}, rows: {}, maxR: 1, maxC: 1, links: {}, lists: {} };
+      const sharedF = {};
+      all(doc, 'row').forEach(row => { const ht = row.getAttribute('ht'); if(ht) sh.rows[+row.getAttribute('r')] = +ht; });
+      all(doc, 'c').forEach(c => {
+        const a = parseA1(c.getAttribute('r')); if(!a) return;
+        const t = c.getAttribute('t') || 'n', vEl = kid(c, 'v'), fEl = kid(c, 'f');
+        let v = null;
+        if(t === 's') v = shared[+vEl?.textContent] ?? '';
+        else if(t === 'inlineStr') v = all(c, 't').map(x => x.textContent).join('');
+        else if(t === 'str') v = vEl ? vEl.textContent : '';
+        else if(t === 'b') v = vEl ? vEl.textContent === '1' : null;
+        else if(t === 'e') v = vEl ? { err: vEl.textContent } : null;
+        else v = vEl ? +vEl.textContent : null;
+        const cell = { v, s: +(c.getAttribute('s') || 0) };
+        if(fEl){
+          const ft = fEl.getAttribute('t'), txt = fEl.textContent;
+          if(ft === 'shared'){ const si = fEl.getAttribute('si'); if(txt){ sharedF[si] = { f: txt, r: a.r, c: a.c }; cell.f = txt; } else if(sharedF[si]) cell.f = shiftFormula(sharedF[si].f, a.r - sharedF[si].r, a.c - sharedF[si].c); }
+          else if(txt){ cell.f = txt; if(ft === 'array' && fEl.getAttribute('ref')) cell.arr = parseRange(fEl.getAttribute('ref')); }
+        }
+        if(cell.f) cell.f = cell.f.replace(/_xlfn\.|_xlws\./g, '');
+        sh.cells.set(a.r * 20000 + a.c, cell);
+        if(a.r > sh.maxR) sh.maxR = a.r; if(a.c > sh.maxC) sh.maxC = a.c;
+      });
+      all(doc, 'mergeCell').forEach(m => sh.merges.push(parseRange(m.getAttribute('ref'))));
+      all(doc, 'col').forEach(c => { const w = +c.getAttribute('width'), hid = c.getAttribute('hidden') === '1'; for(let k = +c.getAttribute('min'); k <= Math.min(+c.getAttribute('max'), 200); k++) sh.cols[k] = hid ? 0 : w; });
+      all(doc, 'hyperlink').forEach(h => { const loc = h.getAttribute('location'); if(loc) sh.links[h.getAttribute('ref')] = loc; });
+      all(doc, 'dataValidation').forEach(d => { if(d.getAttribute('type') === 'list'){ const f1 = all(d, 'formula1')[0]?.textContent || ''; (d.getAttribute('sqref') || '').split(' ').forEach(ref => { const rg = parseRange(ref); for(let r = rg.r1; r <= rg.r2; r++) for(let c = rg.c1; c <= rg.c2; c++) sh.lists[r * 20000 + c] = f1; }); } });
+      const fp = kid(kid(doc.documentElement, 'sheetViews'), 'sheetView'); sh.grid = fp?.getAttribute('showGridLines') !== '0';
+      sheets.push(sh);
+    }
+    const wb = { sheets, names, styles, byName: {} };
+    sheets.forEach(s => wb.byName[s.name.toUpperCase()] = s);
+    // array-formula children point to their master
+    sheets.forEach(sh => sh.cells.forEach((cell, key) => { if(cell.arr){ const r0 = Math.floor(key / 20000), c0 = key % 20000; for(let r = cell.arr.r1; r <= cell.arr.r2; r++) for(let c = cell.arr.c1; c <= cell.arr.c2; c++){ if(r === r0 && c === c0) continue; const k = r * 20000 + c; const ch = sh.cells.get(k) || { v: null, s: 0 }; ch.master = key; ch.f = null; sh.cells.set(k, ch); } } }));
+    return wb;
+  }
+
+  // ---------- formula engine ----------
+  const ERR = e => ({ err: e });
+  const isErr = v => v && typeof v === 'object' && 'err' in v;
+  const isMat = v => v && typeof v === 'object' && Array.isArray(v.d);
+  function tokenize(f){
+    const t = []; let i = 0;
+    while(i < f.length){
+      const ch = f[i];
+      if(ch === ' ' || ch === '\n'){ i++; continue; }
+      if(ch === '"'){ let s = ''; i++; while(i < f.length){ if(f[i] === '"'){ if(f[i + 1] === '"'){ s += '"'; i += 2; continue; } i++; break; } s += f[i++]; } t.push({ k: 'str', v: s }); continue; }
+      if(ch === "'" ){ let j = f.indexOf("'!", i + 1); while(j > 0 && f[j - 1] === "'" ) j = f.indexOf("'!", j + 1); const nm = f.slice(i + 1, j).replace(/''/g, "'"); i = j + 2; const m = /^(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3})/.exec(f.slice(i)); t.push({ k: 'ref', sheet: nm, a: m[0] }); i += m[0].length; continue; }
+      if(/[0-9.]/.test(ch)){ const m = /^(\d+\.?\d*|\.\d+)(E[+-]?\d+)?/i.exec(f.slice(i)); t.push({ k: 'num', v: parseFloat(m[0]) }); i += m[0].length; continue; }
+      if(/[A-Za-z_$\\]/.test(ch)){
+        const m = /^[A-Za-z_$\\][\w.$\\]*/.exec(f.slice(i)); let w = m[0];
+        if(f[i + w.length] === '!'){ i += w.length + 1; const r = /^(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?)/.exec(f.slice(i)); t.push({ k: 'ref', sheet: w, a: r[0] }); i += r[0].length; continue; }
+        const rr = /^\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?/.exec(f.slice(i));
+        if(rr && f[i + rr[0].length] !== '(' && !/[\w.]/.test(f[i + rr[0].length] || '')){ t.push({ k: 'ref', sheet: null, a: rr[0] }); i += rr[0].length; continue; }
+        i += w.length;
+        if(f[i] === '('){ t.push({ k: 'fn', v: w.toUpperCase() }); i++; continue; }
+        const up = w.toUpperCase(); if(up === 'TRUE' || up === 'FALSE'){ t.push({ k: 'bool', v: up === 'TRUE' }); continue; }
+        t.push({ k: 'name', v: up }); continue;
+      }
+      if(ch === '#'){ const m = /^#(N\/A|VALUE!|REF!|DIV\/0!|NUM!|NAME\?|NULL!)/.exec(f.slice(i)); if(m){ t.push({ k: 'err', v: m[0] }); i += m[0].length; continue; } }
+      const two = f.slice(i, i + 2);
+      if(two === '<=' || two === '>=' || two === '<>'){ t.push({ k: 'op', v: two }); i += 2; continue; }
+      if('+-*/^&=<>%'.includes(ch)){ t.push({ k: 'op', v: ch }); i++; continue; }
+      if(ch === '(' || ch === ')' || ch === ',' || ch === '{' || ch === '}' || ch === ';' || ch === ':'){ t.push({ k: ch }); i++; continue; }
+      throw new Error('bad char ' + ch);
+    }
+    return t;
+  }
+  function parse(f){
+    const t = tokenize(f); let p = 0;
+    const peek = () => t[p], next = () => t[p++];
+    const isOp = (...ops) => peek() && peek().k === 'op' && ops.includes(peek().v);
+    function cmp(){ let a = cat(); while(isOp('=', '<>', '<', '>', '<=', '>=')){ const o = next().v; a = { k: 'bin', o, a, b: cat() }; } return a; }
+    function cat(){ let a = add(); while(isOp('&')){ next(); a = { k: 'bin', o: '&', a, b: add() }; } return a; }
+    function add(){ let a = mul(); while(isOp('+', '-')){ const o = next().v; a = { k: 'bin', o, a, b: mul() }; } return a; }
+    function mul(){ let a = pow(); while(isOp('*', '/')){ const o = next().v; a = { k: 'bin', o, a, b: pow() }; } return a; }
+    function pow(){ let a = una(); while(isOp('^')){ next(); a = { k: 'bin', o: '^', a, b: una() }; } return a; }
+    function una(){ if(isOp('-')){ next(); return { k: 'neg', a: una() }; } if(isOp('+')){ next(); return una(); } return post(); }
+    function post(){ let a = prim(); while(isOp('%')){ next(); a = { k: 'pct', a }; } return a; }
+    function prim(){
+      const x = next(); if(!x) throw new Error('unexpected end');
+      if(x.k === 'num') return { k: 'lit', v: x.v };
+      if(x.k === 'str') return { k: 'lit', v: x.v };
+      if(x.k === 'bool') return { k: 'lit', v: x.v };
+      if(x.k === 'err') return { k: 'lit', v: ERR(x.v) };
+      if(x.k === 'ref') return { k: 'ref', sheet: x.sheet, a: x.a };
+      if(x.k === 'name') return { k: 'name', v: x.v };
+      if(x.k === '('){ const e = cmp(); next(); return e; }
+      if(x.k === '{'){ const rows = [[]]; while(peek() && peek().k !== '}'){ if(peek().k === ';'){ next(); rows.push([]); continue; } if(peek().k === ','){ next(); continue; } const neg = isOp('-') ? (next(), -1) : 1; const v = next(); rows[rows.length - 1].push(v.k === 'num' ? v.v * neg : v.v); } next(); return { k: 'lit', v: { d: rows } }; }
+      if(x.k === 'fn'){ const args = []; if(peek() && peek().k === ')'){ next(); return { k: 'fn', v: x.v, args }; } while(true){ if(peek().k === ',' ){ args.push({ k: 'lit', v: null }); next(); continue; } args.push(cmp()); const s = next(); if(!s || s.k === ')') break; } return { k: 'fn', v: x.v, args }; }
+      throw new Error('unexpected ' + x.k);
+    }
+    const ast = cmp(); if(p < t.length) throw new Error('trailing tokens');
+    return ast;
+  }
+
+  function Engine(wb){
+    const cache = new Map(), astCache = new Map(), busy = new Set();
+    const key = (sh, r, c) => sh.name + '|' + r + '|' + c;
+    function cellRaw(sh, r, c){ return sh.cells.get(r * 20000 + c); }
+    function value(sh, r, c){
+      const cell = cellRaw(sh, r, c); if(!cell) return null;
+      if(cell.master !== undefined){ const mr = Math.floor(cell.master / 20000), mc = cell.master % 20000; const m = arrayValue(sh, mr, mc); if(isMat(m)){ const row = m.d[r - mr], v = row && row[c - mc]; return v === undefined ? ERR('#N/A') : v; } return m; }
+      if(!cell.f) return cell.v;
+      if(cell.arr){ const m = arrayValue(sh, r, c); return isMat(m) ? m.d[0][0] : m; }
+      const k = key(sh, r, c); if(cache.has(k)) return cache.get(k);
+      if(busy.has(k)) return cell.v; // circular: fall back to saved value
+      busy.add(k); let v;
+      try{ v = evalFormula(sh, cell); }catch(e){ v = (cell.v !== null && cell.v !== undefined) ? cell.v : ERR('#VALUE!'); cell.unsupported = String(e.message || e); }
+      busy.delete(k);
+      if(isMat(v)) v = v.d[0][0];
+      if(v === null) v = 0;
+      cache.set(k, v); return v;
+    }
+    function arrayValue(sh, r, c){
+      const k = 'A|' + key(sh, r, c); if(cache.has(k)) return cache.get(k);
+      const cell = cellRaw(sh, r, c); let v;
+      try{ v = evalFormula(sh, cell); }catch(e){ v = ERR('#VALUE!'); cell.unsupported = String(e.message || e); }
+      cache.set(k, v); return v;
+    }
+    function evalFormula(sh, cell){
+      let ast = astCache.get(cell.f); if(!ast){ ast = parse(cell.f); astCache.set(cell.f, ast); }
+      return ev(ast, sh);
+    }
+    function rangeOf(node, sh){
+      const s = node.sheet ? wb.byName[node.sheet.toUpperCase()] : sh; if(!s) return { err: true };
+      let a = node.a; if(/^\$?[A-Za-z]+:\$?[A-Za-z]+$/.test(a)){ const [x, y] = a.replace(/\$/g, '').split(':'); a = `${x}1:${y}${s.maxR}`; }
+      return { s, ...parseRange(a.replace(/\$/g, '')) };
+    }
+    function evRef(node, sh){
+      const g = rangeOf(node, sh); if(g.err) return ERR('#REF!');
+      if(g.r1 === g.r2 && g.c1 === g.c2) return value(g.s, g.r1, g.c1);
+      const d = []; for(let r = g.r1; r <= g.r2; r++){ const row = []; for(let c = g.c1; c <= g.c2; c++) row.push(value(g.s, r, c)); d.push(row); }
+      return { d, ref: true };
+    }
+    function ev(n, sh){
+      switch(n.k){
+        case 'lit': return n.v;
+        case 'ref': return evRef(n, sh);
+        case 'name': { const def = wb.names[n.v]; if(!def) return ERR('#NAME?'); let a = astCache.get('N:' + n.v); if(!a){ a = parse(def); astCache.set('N:' + n.v, a); } return ev(a, sh); }
+        case 'neg': return map1(ev(n.a, sh), x => { const v = num(x); return isErr(v) ? v : -v; });
+        case 'pct': return map1(ev(n.a, sh), x => { const v = num(x); return isErr(v) ? v : v / 100; });
+        case 'bin': return map2(ev(n.a, sh), ev(n.b, sh), (a, b) => binop(n.o, a, b));
+        case 'fn': { const f = FN[n.v]; if(!f) throw new Error('function ' + n.v); try{ return f(n.args, sh); }catch(e){ if(e instanceof XErr) return e.v; throw e; } }
+      }
+    }
+    const map1 = (a, f) => isMat(a) ? { d: a.d.map(r => r.map(f)) } : f(a);
+    function map2(a, b, f){
+      if(!isMat(a) && !isMat(b)) return f(a, b);
+      const A = isMat(a) ? a.d : null, B = isMat(b) ? b.d : null;
+      const R = Math.max(A ? A.length : 1, B ? B.length : 1), C = Math.max(A ? A[0].length : 1, B ? B[0].length : 1);
+      const d = [];
+      for(let r = 0; r < R; r++){ const row = []; for(let c = 0; c < C; c++){ const x = A ? (A[A.length === 1 ? 0 : r] || [])[A[0].length === 1 ? 0 : c] : a; const y = B ? (B[B.length === 1 ? 0 : r] || [])[B[0].length === 1 ? 0 : c] : b; row.push(x === undefined || y === undefined ? ERR('#N/A') : f(x, y)); } d.push(row); }
+      return { d };
+    }
+    function num(v){ if(isErr(v)) return v; if(v === null || v === undefined) return 0; if(v === '') return ERR('#VALUE!'); if(typeof v === 'number') return v; if(typeof v === 'boolean') return v ? 1 : 0; if(typeof v === 'string'){ const s = v.trim(); if(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?%?$/i.test(s)) return s.endsWith('%') ? parseFloat(s) / 100 : parseFloat(s); return ERR('#VALUE!'); } return ERR('#VALUE!'); }
+    const str = v => isErr(v) ? v : v === null || v === undefined ? '' : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : String(+v.toPrecision(15))) : String(v);
+    function binop(o, a, b){
+      if(isErr(a)) return a; if(isErr(b)) return b;
+      if(o === '&'){ return str(a) + str(b); }
+      if(['=', '<>', '<', '>', '<=', '>='].includes(o)){
+        let x = a === null ? (typeof b === 'string' ? '' : 0) : a, y = b === null ? (typeof a === 'string' ? '' : 0) : b;
+        let c;
+        const rank = v => typeof v === 'number' ? 0 : typeof v === 'string' ? 1 : 2;
+        if(rank(x) !== rank(y)) c = rank(x) - rank(y);
+        else if(typeof x === 'string'){ x = x.toLowerCase(); y = y.toLowerCase(); c = x < y ? -1 : x > y ? 1 : 0; }
+        else { x = +x; y = +y; c = Math.abs(x - y) < 1e-12 * Math.max(1, Math.abs(x), Math.abs(y)) ? 0 : (x < y ? -1 : 1); }
+        return { '=': c === 0, '<>': c !== 0, '<': c < 0, '>': c > 0, '<=': c <= 0, '>=': c >= 0 }[o];
+      }
+      const x = num(a), y = num(b); if(isErr(x)) return x; if(isErr(y)) return y;
+      switch(o){ case '+': return x + y; case '-': return x - y; case '*': return x * y; case '/': return y === 0 ? ERR('#DIV/0!') : x / y; case '^': { const r = Math.pow(x, y); return isNaN(r) ? ERR('#NUM!') : r; } }
+    }
+    // ----- function helpers -----
+    const E = (a, sh) => ev(a, sh);
+    const flat = v => isMat(v) ? v.d.flat() : [v];
+    function nums(args, sh, strict){ const out = []; for(const a of args){ const v = E(a, sh); if(isMat(v)){ for(const x of v.d.flat()){ if(isErr(x)) return x; if(typeof x === 'number') out.push(x); } } else { if(isErr(v)) return v; if(v === null) continue; const n = num(v); if(isErr(n)){ if(strict) return n; continue; } out.push(n); } } return out; }
+    const N1 = (a, sh) => { const v = E(a, sh); return num(isMat(v) ? v.d[0][0] : v); };
+    class XErr extends Error { constructor(v){ super('xerr'); this.v = v; } }
+    const S1 = (a, sh) => { const v = E(a, sh); const s = str(isMat(v) ? v.d[0][0] : v); if(isErr(s)) throw new XErr(s); return s; };
+    const truthy = v => { if(isMat(v)) v = v.d[0][0]; if(isErr(v)) return v; if(typeof v === 'string'){ const u = v.toUpperCase(); if(u === 'TRUE') return true; if(u === 'FALSE') return false; return ERR('#VALUE!'); } return !!num(v); };
+    const pair = (a, b, sh) => { const x = flat(E(a, sh)), y = flat(E(b, sh)); const X = [], Y = []; x.forEach((v, i) => { if(typeof v === 'number' && typeof y[i] === 'number'){ X.push(v); Y.push(y[i]); } }); return [X, Y]; };
+    const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+    function crit(c){
+      if(typeof c === 'number') return v => typeof v === 'number' && Math.abs(v - c) < 1e-12;
+      const s = String(c); const m = /^(<=|>=|<>|<|>|=)?(.*)$/.exec(s); const op = m[1] || '=', rhs = m[2];
+      const rn = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(rhs.trim()) ? parseFloat(rhs) : null;
+      if(rhs.toUpperCase() === 'TRUE' || rhs.toUpperCase() === 'FALSE'){ const b = rhs.toUpperCase() === 'TRUE'; return v => op === '<>' ? v !== b : v === b; }
+      return v => {
+        if(rn !== null && typeof v === 'number'){ return { '=': v === rn, '<>': v !== rn, '<': v < rn, '>': v > rn, '<=': v <= rn, '>=': v >= rn }[op]; }
+        if(rn !== null && op !== '=' && op !== '<>') return false;
+        const vs = str(v === null ? '' : v).toLowerCase(), r = rhs.toLowerCase();
+        const re = new RegExp('^' + r.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
+        return op === '<>' ? !re.test(vs) : re.test(vs);
+      };
+    }
+    function npv0(r, cfs){ return cfs.reduce((s, c, t) => s + c / Math.pow(1 + r, t), 0); }
+    function irr(cfs, g){ let r = g; for(let i = 0; i < 200; i++){ const f = npv0(r, cfs), d = (npv0(r + 1e-7, cfs) - f) / 1e-7; if(!isFinite(d) || d === 0) return ERR('#NUM!'); const nr = r - f / d; if(Math.abs(nr - r) < 1e-12) return nr; r = nr <= -0.999 ? -0.99 : nr; } return ERR('#NUM!'); }
+    function pv(r, n, p, fv, t){ if(r === 0) return -(p * n + fv); const d = Math.pow(1 + r, n); return -(p * (1 + r * t) * (1 - 1 / d) / r + fv / d); }
+    function fvf(r, n, p, pvv, t){ if(r === 0) return -(pvv + p * n); const d = Math.pow(1 + r, n); return -(pvv * d + p * (1 + r * t) * (d - 1) / r); }
+    function pmt(r, n, pvv, fv, t){ if(r === 0) return -(pvv + fv) / n; const d = Math.pow(1 + r, n); return -(pvv * d + fv) * r / ((d - 1) * (1 + r * t)); }
+    function rate(n, p, pvv, fv, t, g){ let r = g; const F = x => x === 0 ? pvv + p * n + fv : pvv * Math.pow(1 + x, n) + p * (1 + x * t) * (Math.pow(1 + x, n) - 1) / x + fv; for(let i = 0; i < 200; i++){ const f = F(r), d = (F(r + 1e-7) - f) / 1e-7; if(!isFinite(d) || d === 0) return ERR('#NUM!'); const nr = r - f / d; if(Math.abs(nr - r) < 1e-12) return nr <= -1 ? ERR('#NUM!') : nr; r = nr; } return ERR('#NUM!'); }
+    function normcdf(z){ const t = 1 / (1 + 0.2316419 * Math.abs(z)); const d = 0.3989422804014327 * Math.exp(-z * z / 2); const p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z > 0 ? 1 - p : p; }
+    function erfcdf(z){ // normal CDF via erf series (|x|<4.5) or tail
+      const x = z / Math.SQRT2;
+      if(Math.abs(x) < 4.5){ let sum = 0, term = x, n = 0; while(Math.abs(term) > 1e-17 * Math.max(1, Math.abs(sum)) && n < 200){ sum += term / (2 * n + 1); n++; term *= -x * x / n; } return 0.5 + sum / Math.sqrt(Math.PI); }
+      return z > 0 ? 1 - erfcdfTail(z) : erfcdfTail(-z);
+    }
+    function erfcdfTail(z){ // upper tail for large z
+      const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.5 * x);
+      const y = t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+      return y / 2;
+    }
+    const opt = (args, i, sh, d) => (args[i] === undefined || (args[i].k === 'lit' && args[i].v === null)) ? d : N1(args[i], sh);
+    function minverse(m){ const n = m.length; const a = m.map((r, i) => [...r.map(Number), ...Array.from({ length: n }, (_, j) => i === j ? 1 : 0)]);
+      for(let i = 0; i < n; i++){ let p = i; for(let k = i + 1; k < n; k++) if(Math.abs(a[k][i]) > Math.abs(a[p][i])) p = k; if(Math.abs(a[p][i]) < 1e-15) return ERR('#NUM!'); [a[i], a[p]] = [a[p], a[i]]; const piv = a[i][i]; for(let j = 0; j < 2 * n; j++) a[i][j] /= piv; for(let k = 0; k < n; k++) if(k !== i){ const f = a[k][i]; for(let j = 0; j < 2 * n; j++) a[k][j] -= f * a[i][j]; } }
+      return { d: a.map(r => r.slice(n)) }; }
+    const FN = {
+      IF: (a, sh) => { const c = truthy(E(a[0], sh)); if(isErr(c)) return c; return c ? (a[1] ? E(a[1], sh) : true) : (a[2] ? E(a[2], sh) : false); },
+      IFERROR: (a, sh) => { const v = E(a[0], sh); const x = isMat(v) ? v : v; if(isErr(x) || (typeof x === 'number' && !isFinite(x))) return E(a[1], sh); return isMat(v) ? { d: v.d.map(r => r.map(y => isErr(y) ? E(a[1], sh) : y)) } : v; },
+      IFNA: (a, sh) => { const v = E(a[0], sh); return isErr(v) && v.err === '#N/A' ? E(a[1], sh) : v; },
+      AND: (a, sh) => { for(const x of a){ for(const v of flat(E(x, sh))){ if(v === null) continue; const t = truthy(v); if(isErr(t)) return t; if(!t) return false; } } return true; },
+      OR: (a, sh) => { let any = false; for(const x of a){ for(const v of flat(E(x, sh))){ if(v === null) continue; const t = truthy(v); if(isErr(t)) return t; if(t) any = true; } } return any; },
+      NOT: (a, sh) => { const t = truthy(E(a[0], sh)); return isErr(t) ? t : !t; },
+      TRUE: () => true, FALSE: () => false, NA: () => ERR('#N/A'),
+      ABS: (a, sh) => map1(E(a[0], sh), x => { const v = num(x); return isErr(v) ? v : Math.abs(v); }),
+      LN: (a, sh) => map1(E(a[0], sh), x => { const v = num(x); return isErr(v) ? v : v <= 0 ? ERR('#NUM!') : Math.log(v); }),
+      LOG: (a, sh) => { const v = N1(a[0], sh), b = opt(a, 1, sh, 10); return Math.log(v) / Math.log(b); },
+      LOG10: (a, sh) => Math.log10(N1(a[0], sh)),
+      EXP: (a, sh) => map1(E(a[0], sh), x => { const v = num(x); return isErr(v) ? v : Math.exp(v); }),
+      SQRT: (a, sh) => map1(E(a[0], sh), x => { const v = num(x); return isErr(v) ? v : v < 0 ? ERR('#NUM!') : Math.sqrt(v); }),
+      POWER: (a, sh) => Math.pow(N1(a[0], sh), N1(a[1], sh)),
+      INT: (a, sh) => Math.floor(N1(a[0], sh)),
+      MOD: (a, sh) => { const x = N1(a[0], sh), y = N1(a[1], sh); return y === 0 ? ERR('#DIV/0!') : x - y * Math.floor(x / y); },
+      ROUND: (a, sh) => { const x = N1(a[0], sh), d = opt(a, 1, sh, 0), f = Math.pow(10, d); return Math.round(x * f + Math.sign(x) * 1e-9) / f; },
+      ROUNDUP: (a, sh) => { const x = N1(a[0], sh), f = Math.pow(10, opt(a, 1, sh, 0)); return Math.sign(x) * Math.ceil(Math.abs(x) * f - 1e-9) / f; },
+      ROUNDDOWN: (a, sh) => { const x = N1(a[0], sh), f = Math.pow(10, opt(a, 1, sh, 0)); return Math.sign(x) * Math.floor(Math.abs(x) * f + 1e-9) / f; },
+      SUM: (a, sh) => { const v = nums(a, sh); return isErr(v) ? v : v.reduce((s, x) => s + x, 0); },
+      PRODUCT: (a, sh) => { const v = nums(a, sh); return isErr(v) ? v : v.reduce((s, x) => s * x, 1); },
+      AVERAGE: (a, sh) => { const v = nums(a, sh); return isErr(v) ? v : v.length ? mean(v) : ERR('#DIV/0!'); },
+      MIN: (a, sh) => { const v = nums(a, sh); return isErr(v) ? v : v.length ? Math.min(...v) : 0; },
+      MAX: (a, sh) => { const v = nums(a, sh); return isErr(v) ? v : v.length ? Math.max(...v) : 0; },
+      COUNT: (a, sh) => a.reduce((s, x) => s + flat(E(x, sh)).filter(v => typeof v === 'number').length, 0),
+      COUNTA: (a, sh) => a.reduce((s, x) => s + flat(E(x, sh)).filter(v => v !== null && v !== '').length, 0),
+      COUNTBLANK: (a, sh) => flat(E(a[0], sh)).filter(v => v === null || v === '').length,
+      COUNTIF: (a, sh) => { const f = crit(isMat(E(a[1], sh)) ? E(a[1], sh).d[0][0] : E(a[1], sh)); return flat(E(a[0], sh)).filter(f).length; },
+      SUMIF: (a, sh) => { const r = flat(E(a[0], sh)), f = crit(E(a[1], sh)), s = a[2] ? flat(E(a[2], sh)) : r; return r.reduce((t, v, i) => t + (f(v) && typeof s[i] === 'number' ? s[i] : 0), 0); },
+      AVERAGEIF: (a, sh) => { const r = flat(E(a[0], sh)), f = crit(E(a[1], sh)), s = a[2] ? flat(E(a[2], sh)) : r; const v = r.map((x, i) => f(x) ? s[i] : null).filter(x => typeof x === 'number'); return v.length ? mean(v) : ERR('#DIV/0!'); },
+      SUMPRODUCT: (a, sh) => { const ms = a.map(x => { const v = E(x, sh); return isMat(v) ? v.d.flat() : [v]; }); for(const m of ms) for(const v of m) if(isErr(v)) return v; const n = ms[0].length; let s = 0; for(let i = 0; i < n; i++){ let p = 1; for(const m of ms){ const v = m[i]; p *= typeof v === 'number' ? v : typeof v === 'boolean' ? +v : 0; } s += p; } return s; },
+      LARGE: (a, sh) => { const v = flat(E(a[0], sh)).filter(x => typeof x === 'number').sort((x, y) => y - x); const k = N1(a[1], sh); return v[k - 1] ?? ERR('#NUM!'); },
+      SMALL: (a, sh) => { const v = flat(E(a[0], sh)).filter(x => typeof x === 'number').sort((x, y) => x - y); const k = N1(a[1], sh); return v[k - 1] ?? ERR('#NUM!'); },
+      INDEX: (a, sh) => { const m = E(a[0], sh); const r = opt(a, 1, sh, 0), c = opt(a, 2, sh, 0); if(isErr(r)) return r; if(isErr(c)) return c; if(!isMat(m)) return m; const d = m.d; const at = (i, j) => { const row = d[i]; if(!row || j < 0 || j >= row.length || i < 0) return ERR('#REF!'); return row[j]; };
+        if(a.length < 3){ if(d.length === 1) return at(0, r - 1); if(d[0].length === 1) return at(r - 1, 0); } if(r === 0) return { d: d.map(row => [row[c - 1]]) }; if(c === 0) return { d: [d[r - 1]] }; return at(r - 1, c - 1); },
+      MATCH: (a, sh) => { let lv = E(a[0], sh); if(isMat(lv)) lv = lv.d[0][0]; if(isErr(lv)) return lv; const arr = flat(E(a[1], sh)); const t = opt(a, 2, sh, 1);
+        if(t === 0){ const f = typeof lv === 'string' ? crit('=' + lv) : (v => typeof v === typeof lv && (typeof v === 'number' ? Math.abs(v - lv) < 1e-12 : v === lv)); const i = arr.findIndex(f); return i < 0 ? ERR('#N/A') : i + 1; }
+        let best = -1; for(let i = 0; i < arr.length; i++){ const v = arr[i]; if(v === null) continue; if(t > 0 ? binop('<=', v, lv) : binop('>=', v, lv)) best = i; else break; } return best < 0 ? ERR('#N/A') : best + 1; },
+      VLOOKUP: (a, sh) => { const lv = E(a[0], sh), m = E(a[1], sh), c = N1(a[2], sh), exact = a[3] ? !truthy(E(a[3], sh)) : false; const col = m.d.map(r => r[0]); let i = exact ? col.findIndex(v => binop('=', v, lv)) : -1; if(!exact){ for(let k = 0; k < col.length; k++){ if(binop('<=', col[k], lv)) i = k; else break; } } return i < 0 ? ERR('#N/A') : m.d[i][c - 1]; },
+      ROWS: (a, sh) => { const v = E(a[0], sh); return isMat(v) ? v.d.length : 1; },
+      COLUMNS: (a, sh) => { const v = E(a[0], sh); return isMat(v) ? v.d[0].length : 1; },
+      TRANSPOSE: (a, sh) => { const v = E(a[0], sh); return isMat(v) ? { d: v.d[0].map((_, c) => v.d.map(r => r[c])) } : v; },
+      MMULT: (a, sh) => { const A = E(a[0], sh).d, B = E(a[1], sh).d; if(A[0].length !== B.length) return ERR('#VALUE!'); return { d: A.map(r => B[0].map((_, c) => r.reduce((s, x, k) => s + num(x) * num(B[k][c]), 0))) }; },
+      MINVERSE: (a, sh) => minverse(E(a[0], sh).d),
+      NPV: (a, sh) => { const r = N1(a[0], sh); const v = nums(a.slice(1), sh); return isErr(v) ? v : v.reduce((s, c, t) => s + c / Math.pow(1 + r, t + 1), 0); },
+      IRR: (a, sh) => irr(flat(E(a[0], sh)).filter(v => typeof v === 'number'), opt(a, 1, sh, 0.1)),
+      PV: (a, sh) => pv(N1(a[0], sh), N1(a[1], sh), opt(a, 2, sh, 0), opt(a, 3, sh, 0), opt(a, 4, sh, 0)),
+      FV: (a, sh) => fvf(N1(a[0], sh), N1(a[1], sh), opt(a, 2, sh, 0), opt(a, 3, sh, 0), opt(a, 4, sh, 0)),
+      PMT: (a, sh) => pmt(N1(a[0], sh), N1(a[1], sh), N1(a[2], sh), opt(a, 3, sh, 0), opt(a, 4, sh, 0)),
+      NPER: (a, sh) => { const r = N1(a[0], sh), p = N1(a[1], sh), v = N1(a[2], sh), f = opt(a, 3, sh, 0); if(r === 0) return -(v + f) / p; return Math.log((p - f * r) / (p + v * r)) / Math.log(1 + r); },
+      RATE: (a, sh) => rate(N1(a[0], sh), N1(a[1], sh), N1(a[2], sh), opt(a, 3, sh, 0), opt(a, 4, sh, 0), opt(a, 5, sh, 0.1)),
+      NORMSDIST: (a, sh) => erfcdf(N1(a[0], sh)),
+      'NORM.S.DIST': (a, sh) => { const z = N1(a[0], sh); return (a[1] && !truthy(E(a[1], sh))) ? Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) : erfcdf(z); },
+      NORMDIST: (a, sh) => { const x = N1(a[0], sh), m = N1(a[1], sh), s = N1(a[2], sh); return erfcdf((x - m) / s); },
+      COVAR: (a, sh) => { const [X, Y] = pair(a[0], a[1], sh); const mx = mean(X), my = mean(Y); return X.reduce((s, x, i) => s + (x - mx) * (Y[i] - my), 0) / X.length; },
+      CORREL: (a, sh) => { const [X, Y] = pair(a[0], a[1], sh); const mx = mean(X), my = mean(Y); let sxy = 0, sx = 0, sy = 0; X.forEach((x, i) => { sxy += (x - mx) * (Y[i] - my); sx += (x - mx) ** 2; sy += (Y[i] - my) ** 2; }); return sxy / Math.sqrt(sx * sy); },
+      VARP: (a, sh) => { const v = nums(a, sh); const m = mean(v); return v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length; },
+      VAR: (a, sh) => { const v = nums(a, sh); const m = mean(v); return v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1); },
+      STDEV: (a, sh) => { const v = nums(a, sh); const m = mean(v); return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1)); },
+      STDEVP: (a, sh) => { const v = nums(a, sh); const m = mean(v); return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length); },
+      SLOPE: (a, sh) => { const [Y, X] = pair(a[0], a[1], sh); const mx = mean(X), my = mean(Y); let sxy = 0, sxx = 0; X.forEach((x, i) => { sxy += (x - mx) * (Y[i] - my); sxx += (x - mx) ** 2; }); return sxy / sxx; },
+      INTERCEPT: (a, sh) => { const [Y, X] = pair(a[0], a[1], sh); const mx = mean(X), my = mean(Y); let sxy = 0, sxx = 0; X.forEach((x, i) => { sxy += (x - mx) * (Y[i] - my); sxx += (x - mx) ** 2; }); return my - sxy / sxx * mx; },
+      RSQ: (a, sh) => { const r = FN.CORREL([a[0], a[1]], sh); return r * r; },
+      STEYX: (a, sh) => { const [Y, X] = pair(a[0], a[1], sh); const n = X.length, mx = mean(X), my = mean(Y); let sxy = 0, sxx = 0, syy = 0; X.forEach((x, i) => { sxy += (x - mx) * (Y[i] - my); sxx += (x - mx) ** 2; syy += (Y[i] - my) ** 2; }); return Math.sqrt((syy - sxy * sxy / sxx) / (n - 2)); },
+      ISNUMBER: (a, sh) => map1(E(a[0], sh), v => typeof v === 'number'),
+      ISBLANK: (a, sh) => E(a[0], sh) === null,
+      ISERROR: (a, sh) => { const v = E(a[0], sh); return isErr(v); },
+      ISTEXT: (a, sh) => typeof E(a[0], sh) === 'string',
+      N: (a, sh) => { const v = E(a[0], sh); return typeof v === 'number' ? v : typeof v === 'boolean' ? +v : 0; },
+      VALUE: (a, sh) => num(S1(a[0], sh)),
+      TEXT: (a, sh) => { const v = N1(a[0], sh); const f = S1(a[1], sh); return isErr(v) ? v : fmtNumber(v, f); },
+      LEN: (a, sh) => S1(a[0], sh).length,
+      LEFT: (a, sh) => S1(a[0], sh).slice(0, opt(a, 1, sh, 1)),
+      RIGHT: (a, sh) => { const s = S1(a[0], sh), n = opt(a, 1, sh, 1); return n <= 0 ? '' : s.slice(-n); },
+      MID: (a, sh) => S1(a[0], sh).substr(N1(a[1], sh) - 1, N1(a[2], sh)),
+      TRIM: (a, sh) => S1(a[0], sh).replace(/ +/g, ' ').trim(),
+      LOWER: (a, sh) => S1(a[0], sh).toLowerCase(),
+      UPPER: (a, sh) => S1(a[0], sh).toUpperCase(),
+      REPT: (a, sh) => S1(a[0], sh).repeat(Math.max(0, N1(a[1], sh))),
+      CHAR: (a, sh) => String.fromCharCode(N1(a[0], sh)),
+      UNICHAR: (a, sh) => String.fromCodePoint(N1(a[0], sh)),
+      CONCATENATE: (a, sh) => a.map(x => S1(x, sh)).join(''),
+      CONCAT: (a, sh) => a.map(x => flat(E(x, sh)).map(str).join('')).join(''),
+      SEARCH: (a, sh) => map1(E(a[1], sh), w => { if(isErr(w)) return w; const f = S1(a[0], sh).toLowerCase(); const s = str(w).toLowerCase(); const st = opt(a, 2, sh, 1); const i = s.indexOf(f, st - 1); return i < 0 ? ERR('#VALUE!') : i + 1; }),
+      FIND: (a, sh) => { const f = S1(a[0], sh), s = S1(a[1], sh), st = opt(a, 2, sh, 1); const i = s.indexOf(f, st - 1); return i < 0 ? ERR('#VALUE!') : i + 1; },
+      SUBSTITUTE: (a, sh) => { const s = S1(a[0], sh), o = S1(a[1], sh), n = S1(a[2], sh); if(o === '') return s; if(a[3]){ const k = N1(a[3], sh); if(!(k>=1)) return ERR('#VALUE!'); let idx = -1; for(let c = 0; c < k; c++){ idx = s.indexOf(o, idx + 1); if(idx < 0) return s; } return s.slice(0, idx) + n + s.slice(idx + o.length); } return s.split(o).join(n); },
+      EXACT: (a, sh) => S1(a[0], sh) === S1(a[1], sh),
+    };
+    FN['COVARIANCE.P'] = FN.COVAR; FN['VAR.P'] = FN.VARP; FN['VAR.S'] = FN.VAR; FN['STDEV.S'] = FN.STDEV; FN['STDEV.P'] = FN.STDEVP;
+    return {
+      value, reset(){ cache.clear(); },
+      setCell(sh, r, c, input){
+        const k = r * 20000 + c; const cell = sh.cells.get(k) || { v: null, s: 0 };
+        delete cell.master; delete cell.arr; delete cell.unsupported;
+        if(typeof input === 'string' && input.startsWith('=')){ cell.f = input.slice(1); cell.v = null; try{ parse(cell.f); }catch(e){ cell.f = null; cell.v = ERR('#NAME?'); } }
+        else { cell.f = null; const s = String(input).trim(); const n = s === '' ? null : num(s.replace(/[$,]/g, '')); cell.v = s === '' ? null : (isErr(n) ? s : n); }
+        sh.cells.set(k, cell); if(r > sh.maxR) sh.maxR = r; if(c > sh.maxC) sh.maxC = c;
+        cache.clear();
+      },
+      listOptions(sh, f1){ try{ const ast = parse(f1.replace(/^=/, '')); const v = ev(ast, sh); return flat(v).filter(x => x !== null && x !== '').map(str); }catch(e){ return f1.replace(/^"|"$/g, '').split(','); } },
+      isErr, isMat
+    };
+  }
+  return { load, Engine, fmtNumber, colName, colNum, parseRange, parseA1 };
+})();
+
+// finance function library (shared by tests and the page)
+const IF=(c,a,b)=>c?a:b, ABS=Math.abs, LN=Math.log, EXP=Math.exp, SQRT=Math.sqrt, MIN=Math.min, MAX=Math.max;
+function PV(r,n,pmt,fv=0){ if(r===0) return -(pmt*n+fv); const d=Math.pow(1+r,n); return -(pmt*(1-1/d)/r+fv/d); }
+function PMT(r,n,pv,fv=0){ if(r===0) return -(pv+fv)/n; const d=Math.pow(1+r,n); return -(pv*d+fv)*r/(d-1); }
+function RATE(n,pmt,pv,fv=0,guess=0.1){ let r=guess; for(let i=0;i<200;i++){ const f=pv*Math.pow(1+r,n)+pmt*(Math.pow(1+r,n)-1)/(r||1e-12)+fv; const h=1e-7; const r2=r+h; const f2=pv*Math.pow(1+r2,n)+pmt*(Math.pow(1+r2,n)-1)/r2+fv; const d=(f2-f)/h; if(!isFinite(d)||d===0) break; const nr=r-f/d; if(Math.abs(nr-r)<1e-12){r=nr;break;} r=nr; } return r; }
+function NPV0(r,cfs){ return cfs.reduce((s,c,t)=>s+c/Math.pow(1+r,t),0); }
+function IRR(cfs,guess=0.1){ let r=guess; for(let i=0;i<300;i++){ const f=NPV0(r,cfs); const d=(NPV0(r+1e-7,cfs)-f)/1e-7; if(!isFinite(d)||d===0) return NaN; const nr=r-f/d; if(Math.abs(nr-r)<1e-12) return nr; r=nr; if(r<=-0.9999) r=-0.99; } return NaN; }
+function NORMSDIST(z){ const t=1/(1+0.2316419*Math.abs(z)); const d=0.3989422804014327*Math.exp(-z*z/2); let p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429)))); return z>0?1-p:p; }
+function payback(cfs, disc){ const v=disc?cfs.map((c,t)=>c/Math.pow(1+disc,t)):cfs.slice(); let cum=0; for(let t=0;t<v.length;t++){ const prev=cum; cum+=v[t]; if(t>0&&prev<0&&cum>=0) return (t-1)+(-prev)/v[t]; } return cum>=0&&v[0]>=0?0:'Never'; }
+function solveSpecial(ty, x, cf, sc){
+  if(ty.special==='cf'){ const r=x[0]; const npv=NPV0(r,cf); const irr=IRR(cf); const pi=cf.slice(1).reduce((s,c,t)=>s+c/Math.pow(1+r,t+1),0)/-cf[0];
+    return [npv, isNaN(irr)?'No IRR':irr, pi, payback(cf,0), payback(cf,r)]; }
+  if(ty.special==='scen'){ const P=sc.map(s=>s.p||0), X=sc.map(s=>s.x||0), Y=sc.map(s=>s.y||0);
+    const ex=P.reduce((s,p,i)=>s+p*X[i],0), ey=P.reduce((s,p,i)=>s+p*Y[i],0);
+    const vx=P.reduce((s,p,i)=>s+p*(X[i]-ex)**2,0), vy=P.reduce((s,p,i)=>s+p*(Y[i]-ey)**2,0);
+    const cv=P.reduce((s,p,i)=>s+p*(X[i]-ex)*(Y[i]-ey),0);
+    return [ex, Math.sqrt(vx), ey, Math.sqrt(vy), (vx>0&&vy>0)?cv/Math.sqrt(vx*vy):'n/a']; }
+}
+function fmtVal(v,f){ if(typeof v==='number'&&Math.abs(v)<5e-13) v=0; if(typeof v!=='number'||!isFinite(v)) return (v===undefined||v===null||Number.isNaN(v))?'n/a':String(v);
+  const n=(d)=>Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); const s=v<0?'-':'';
+  switch(f){case 'pct': { const t=(Math.abs(v)*100).toFixed(2); return (s&&t!=='0.00'?'-':'')+t+'%'; }
+    case 'usd': return s+'$'+n(2); case 'mult': return s+n(2)+'x'; case 'yrs': return s+n(2)+' years'; case 'dec4': return s+n(4); default: return s+n(2);} }
+function pickChoice(ch,out,j){
+  const dist=(c,v)=> (typeof c.value!=='number'||typeof v!=='number')?Infinity:Math.abs(c.value-v)/Math.max(Math.abs(v),1e-9);
+  let best=null,bd=Infinity; ch.forEach(c=>{const d=dist(c,out[j]); if(d<bd-1e-12){bd=d;best=c;}});
+  if(bd<=0.02) return {...best, out:j};
+  let b2=null,d2=Infinity,o2=-1; out.forEach((v,k)=>ch.forEach(c=>{const d=dist(c,v); if(d<d2-1e-12){d2=d;b2=c;o2=k;}}));
+  return d2<=0.02 ? {...b2, out:o2} : null;
+}
+function compute(ty,x,cf,sc){
+  if(ty.special) return solveSpecial(ty,x,cf,sc);
+  return ty.outputs.map(o=>{ try{ const v=Function('x','IF','ABS','LN','EXP','SQRT','MIN','MAX','PV','PMT','RATE','NORMSDIST','return ('+o.js+');')(x,IF,ABS,LN,EXP,SQRT,MIN,MAX,PV,PMT,RATE,NORMSDIST); return (typeof v==='number'&&!isFinite(v))?'n/a':v; }catch(e){ return 'n/a'; } });
+}
+
+// keyword question reader — same rules as the Excel "Question Reader" tab
+function readQuestion(q, TYPES, SPEC, WORDS){
+  let t = String(q||'');
+  try{ t = t.normalize('NFKC'); }catch(e){}
+  // spell out finance symbols so the keywords can find them
+  t = t.replace(/E\s*\[\s*R_?\s*M\s*\]/g,' expected market return ')
+       .replace(/E\s*\[\s*R_?\s*[ip]\s*\]/g,' expected return ')
+       .replace(/(^|[^A-Za-z])[Rr]_?f(?![A-Za-z])/g,'$1 risk-free rate ')
+       .replace(/(^|[^A-Za-z])R_?M(?![A-Za-z])/g,'$1 market return ')
+       .replace(/σ\s*_?M(?![A-Za-z])/g,' market σ ').replace(/σ\s*_?p(?![A-Za-z])/g,' portfolio σ ').replace(/σ\s*_?i(?![A-Za-z])/g,' stock σ ')
+       .replace(/β\s*_?[ip]?(?![A-Za-z])/g,' beta ').replace(/ρ/g,' correlation ');
+  t = t.replace(/[\t\r         ]/g,' ').replace(/[​⁡]/g,'');
+  const qn = t;
+  const norm = ' ' + t.replace(/\n/g,' ').replace(/−/g,'-').replace(/–/g,'-').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/=/g,' ').replace(/[“”]/g,'').trim().replace(/ +/g,' ').toLowerCase() + ' ';
+  const toks = norm.trim() ? norm.trim().split(' ') : [];
+  const N = toks.length;
+  const B = k => (k>=0 && k<N) ? toks[k] : '';
+  const info = toks.map((raw,k)=>{
+    let s = raw.replace(/[$%()?;:+,]/g,'');
+    if(s.endsWith('.')) s = s.slice(0,-1);
+    s = s.replace(/-years|-year|-months|-month|-weeks|-week|-days|-day/g,'');
+    let num = null;
+    const isNum = x => /^-?(\d+\.?\d*|\.\d+)$/.test(x);
+    if(s && !s.includes('/') && !s.slice(1).includes('-')){
+      if(isNum(s)) num = parseFloat(s);
+      else if((s.endsWith('m')||s.endsWith('k')) && isNum(s.slice(0,-1))) num = parseFloat(s.slice(0,-1));
+      else if(['bn','th','st','nd','rd'].some(e=>s.endsWith(e)) && isNum(s.slice(0,-2))) num = parseFloat(s.slice(0,-2));
+      else if(WORDS[s]!==undefined) num = WORDS[s];
+    }
+    return {raw, num};
+  });
+  const markers = {'a)':'a','b)':'b','c)':'c','d)':'d','(a)':'a','(b)':'b','(c)':'c','(d)':'d'};
+  const nums = [], options = {};
+  info.forEach((it,k)=>{
+    if(it.num===null) return;
+    const pct = it.raw.includes('%') || B(k+1).startsWith('percent');
+    const dollar = it.raw.includes('$');
+    let opt = markers[B(k-1)] || '';
+    if(!opt && info[k-1] && info[k-1].num===null){ opt = markers[B(k-2)] || ''; if(!opt && info[k-2] && info[k-2].num===null) opt = markers[B(k-3)] || ''; }
+    let v = pct ? it.num/100 : it.num;
+    if(opt && /decreas/.test(B(k-1)+B(k-2))) v = -v;
+    if(opt){ if(options[opt]===undefined) options[opt] = v; return; }
+    nums.push({v, pct, dollar, raw: it.raw,
+      F: ` ${B(k-5)} ${B(k-4)} ${B(k-3)} ${B(k-2)} ${B(k-1)} [${it.raw}] ${B(k+1)} ${B(k+2)} ${B(k+3)} `,
+      P3: ` ${B(k-3)} ${B(k-2)} ${B(k-1)} [${it.raw}] `,
+      N3: ` [${it.raw}] ${B(k+1)} ${B(k+2)} ${B(k+3)} `,
+      P1: k>0 ? B(k-1) : '', N1: B(k+1)});
+  });
+  const NUMS = nums.slice(0,30);
+  // topic
+  const scores = TYPES.map((ty,i)=>{ const sp = SPEC[ty.name]; return (sp?sp.topic:[]).reduce((s,[kw,w])=>s+(norm.includes(kw)?w:0),0) - (i+1)/1000; });
+  let best = 0; scores.forEach((s,i)=>{ if(s>scores[best]) best=i; });
+  const order = scores.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]);
+  const confident = scores[best] >= 1;
+  const tid = best + 1;
+  const ty = TYPES[best], sp = SPEC[ty.name];
+  // what is asked
+  const low = qn.toLowerCase();
+  let pos = -1;
+  ['what','how much','how many','how long','calculate','compute','find','determine','should','which','is it'].forEach(w=>{ const p = low.lastIndexOf(w); if(p>pos) pos=p; });
+  const asked = pos>=0 ? qn.slice(pos, pos+300).trim() : '';
+  // map numbers to inputs
+  const chosen = [], used = [], src = [];
+  const has = (zone, kw) => zone.toLowerCase().includes(kw);
+  sp.inputs.forEach((inp,i)=>{
+    let bi = -1, bs = -Infinity;
+    NUMS.forEach((n,j)=>{
+      const kws = inp.kws;
+      const hits = z => kws.filter(kw=>has(z,kw)).length;
+      const hw = w => kws.filter(kw=>has(' '+w+' ',kw)).length;
+      const kwh = hits(n.F);
+      let score;
+      if((inp.def!=='' || inp.unit==='x') && kwh===0) score = -999;
+      else {
+        const blk = /[.?;,]$/.test(n.raw);
+        const ofb = n.N1==='of' ? 1 : 0;
+        const sig = (!kws.some(k=>k.includes('σ')) && n.P1.includes('σ')) ? -12 : 0;
+        const kp = Math.max(6.5*Math.min(1,hw(n.P1)), 4.5*Math.min(1,hits(n.P3)), blk?0:Math.max(6*Math.min(1,hw(n.N1)),(4+ofb)*Math.min(1,hits(n.N3))), 3*Math.min(1,kwh)) + sig;
+        const yr = /-year|-month/.test(n.raw);
+        let um;
+        if(inp.unit==='x') um = 1;
+        else if(inp.unit==='r') um = (n.pct || (Math.abs(n.v)<1 && !n.dollar)) ? 1 : -7;
+        else if(inp.unit==='a') um = (n.pct || n.P3.includes(' year [') || n.P3.includes(' years [') || yr) ? -7 : 1 + 0.5*(n.dollar?1:0);
+        else if(inp.unit==='n') um = (n.pct || n.dollar || n.v<0 || n.v>1000 || Math.floor(n.v)!==n.v) ? -7 : 1 + 2*(yr?1:0);
+        else um = 0;
+        score = kp + 3*um;
+      }
+      const adj = score - 1000*(chosen.includes(j)?1:0) - (j+1)/100;
+      if(adj > bs){ bs = adj; bi = j; }
+    });
+    if(bi>=0 && bs>0){
+      chosen[i] = bi; const n = NUMS[bi]; let v = n.v;
+      if(inp.tr==='T') v = /week/.test(norm) ? v/52 : (/month/.test(norm) ? v/12 : v);
+      else if(inp.tr==='P') v = v>1 ? v/100 : v;
+      else if(inp.unit==='r' && !n.pct && Math.abs(v)>1) v = v/100;
+      used[i] = v; src[i] = n.F.trim();
+    } else {
+      chosen[i] = -1;
+      const d = inp.def;
+      const semi = /semiannual|semi-annual|twice a year/.test(norm);
+      let v = null;
+      if(d==='M') v = /month/.test(norm)?12:(/quarter/.test(norm)?4:(semi?2:(/daily/.test(norm)?365:1)));
+      else if(d==='S') v = semi?2:1;
+      else if(d==='U3') v = used[2];
+      else if(d==='U4') v = used[3];
+      else if(d!=='' && d!==null && d!==undefined) v = Number(d);
+      used[i] = v; src[i] = v===null ? 'not found: type it' : 'assumed (standard default)';
+    }
+  });
+  // which output answers the question
+  let pref = 1;
+  for(let j=0;j<ty.outputs.length;j++){ const w = ty.outputs[j].label.split(' ')[0].replace(/,/g,'').toLowerCase(); if(w && asked.toLowerCase().includes(w)){ pref = j+1; break; } }
+  const choices = ['a','b','c','d'].filter(l=>options[l]!==undefined).map(l=>({letter:l, value:options[l], text:String(+options[l].toPrecision(10))}));
+  return {tid, confident, second: order[1] ? order[1][1]+1 : null, inputs: used, sources: src, asked, pref, choices, numbers: NUMS.map(n=>({v:n.v, ctx:n.F.trim()}))};
+}
+
+const TYPES = [{"id": 1, "name": "TVM: present value of a future amount", "special": null, "how": "PV = FV / (1 + r)^n", "inputs": [{"label": "Future amount", "ex": 45}, {"label": "Rate per year", "ex": 0.06}, {"label": "Years", "ex": 15}], "outputs": [{"label": "Present value", "js": "x[0]/(1+x[1])**x[2]", "xl": "X1/(1+X2)^X3", "fmt": "usd"}], "q": "GM must pay $45 billion of pension benefits in 15 years. If the interest rate is 6%, how much must it set aside today? (Lecture 3–4)", "alt": "How much is $X received in n years worth today? What is a zero-coupon payment worth now?"}, {"id": 2, "name": "TVM: future value of an amount today", "special": null, "how": "FV = PV × (1 + r)^n", "inputs": [{"label": "Amount today", "ex": 24}, {"label": "Rate per year", "ex": 0.05}, {"label": "Years", "ex": 399}], "outputs": [{"label": "Future value", "js": "x[0]*(1+x[1])**x[2]", "xl": "X1*(1+X2)^X3", "fmt": "usd"}], "q": "Manhattan was bought for $24 in 1626. Had that $24 been invested at 5% for 399 years, what would it be worth today? (Lecture 3–4)", "alt": "What will $X grow to in n years? How much will my savings be worth at retirement?"}, {"id": 3, "name": "TVM: rate needed (solve for r)", "special": null, "how": "r = (FV / PV)^(1/n) − 1", "inputs": [{"label": "Amount today", "ex": 1.3}, {"label": "Future amount", "ex": 2.5}, {"label": "Years", "ex": 25}], "outputs": [{"label": "Rate per year", "js": "(x[1]/x[0])**(1/x[2])-1", "xl": "(X2/X1)^(1/X3)-1", "fmt": "pct"}], "q": "Microsoft raises $1.3 billion today and must repay $2.5 billion in 25 years. What annual rate is it paying? (Lecture 3–4)", "alt": "What return turns $X into $Y? What yield does a zero-coupon bond offer?"}, {"id": 4, "name": "TVM: years needed (solve for n)", "special": null, "how": "n = ln(FV / PV) / ln(1 + r)", "inputs": [{"label": "Amount today", "ex": 0.5}, {"label": "Future amount", "ex": 4}, {"label": "Rate per year", "ex": 0.08}], "outputs": [{"label": "Years", "js": "LN(x[1]/x[0])/LN(1+x[2])", "xl": "LN(X2/X1)/LN(1+X3)", "fmt": "yrs"}], "q": "Your aunt, aged 40, has $0.5 million and needs $4 million to retire. If she earns 8% a year, at what age can she retire? (Lecture 3–4)", "alt": "How long until my money doubles? When will an investment reach a target?"}, {"id": 5, "name": "TVM: annuity (level or growing payments)", "special": null, "how": "PV = C/r × [1 − 1/(1 + r)^n]; growing: C/(r − g) × [1 − ((1 + g)/(1 + r))^n]", "inputs": [{"label": "Payment per period", "ex": 95000}, {"label": "Rate per period", "ex": 0.065}, {"label": "Number of payments", "ex": 22}, {"label": "Growth of payments (0 if level)", "ex": 0}], "outputs": [{"label": "PV, payments at end of period", "js": "IF(x[1]==0,x[0]*x[2],x[0]/x[1]*(1-(1+x[1])**-x[2]))", "xl": "IF(X2=0,X1*X3,X1/X2*(1-(1+X2)^-X3))", "fmt": "usd"}, {"label": "PV, payments at start (annuity due)", "js": "IF(x[1]==0,x[0]*x[2],x[0]/x[1]*(1-(1+x[1])**-x[2]))*(1+x[1])", "xl": "IF(X2=0,X1*X3,X1/X2*(1-(1+X2)^-X3))*(1+X2)", "fmt": "usd"}, {"label": "FV of the payments", "js": "IF(x[1]==0,x[0]*x[2],x[0]*((1+x[1])**x[2]-1)/x[1])", "xl": "IF(X2=0,X1*X3,X1*((1+X2)^X3-1)/X2)", "fmt": "usd"}, {"label": "PV if payments grow", "js": "IF(ABS(x[1]-x[3])\u003c1E-12,x[0]*x[2]/(1+x[1]),x[0]/(x[1]-x[3])*(1-((1+x[3])/(1+x[1]))**x[2]))", "xl": "IF(ABS(X2-X4)\u003c1E-12,X1*X3/(1+X2),X1/(X2-X4)*(1-((1+X4)/(1+X2))^X3))", "fmt": "usd"}], "q": "You expect to live 22 years after retiring and want $95,000 a year, starting one year after you retire. At 6.5%, how much must you have saved? (Midterm Q2)", "alt": "Value of a lottery paid in installments; lease payments; a pension; payments that start today (annuity due); payments that grow each year."}, {"id": 6, "name": "TVM: perpetuity and growing perpetuity", "special": null, "how": "PV = C / r;  growing: C / (r − g)", "inputs": [{"label": "Payment next period", "ex": 10}, {"label": "Rate", "ex": 0.08}, {"label": "Growth rate", "ex": 0.04}], "outputs": [{"label": "PV of perpetuity", "js": "x[0]/x[1]", "xl": "X1/X2", "fmt": "usd"}, {"label": "PV of growing perpetuity", "js": "IF(x[1]>x[2],x[0]/(x[1]-x[2]),\"r must exceed g\")", "xl": "IF(X2>X3,X1/(X2-X3),\"r must exceed g\")", "fmt": "usd"}], "q": "A preferred stock pays $10 a year forever and the rate is 8%. What is it worth? What if the dividend grows 4% a year? (Lecture 3–4)", "alt": "Value of a consol bond, an endowment that pays forever, or a dividend that grows at a constant rate."}, {"id": 7, "name": "Loans: payment on a loan or mortgage", "special": null, "how": "Payment = PMT(APR/m, years × m, −loan)", "inputs": [{"label": "Loan amount", "ex": 300000}, {"label": "Annual interest rate (APR)", "ex": 0.06}, {"label": "Years", "ex": 30}, {"label": "Payments per year", "ex": 12}], "outputs": [{"label": "Payment per period", "js": "PMT(x[1]/x[3],x[2]*x[3],-x[0])", "xl": "PMT(X2/X4,X3*X4,-X1)", "fmt": "usd"}, {"label": "Total interest paid", "js": "PMT(x[1]/x[3],x[2]*x[3],-x[0])*x[2]*x[3]-x[0]", "xl": "PMT(X2/X4,X3*X4,-X1)*X3*X4-X1", "fmt": "usd"}, {"label": "Effective annual rate", "js": "(1+x[1]/x[3])**x[3]-1", "xl": "(1+X2/X4)^X4-1", "fmt": "pct"}], "q": "You take a $300,000, 30-year mortgage at 6% APR with monthly payments. What is the monthly payment and the total interest paid?", "alt": "Car loan payment; student loan payment; how much interest over the life of the loan."}, {"id": 8, "name": "Loans: remaining balance after some payments", "special": null, "how": "Balance = PV of the payments still to come", "inputs": [{"label": "Loan amount", "ex": 450000}, {"label": "Annual interest rate (APR)", "ex": 0.055}, {"label": "Years", "ex": 30}, {"label": "Payments per year", "ex": 1}, {"label": "Payments already made", "ex": 6}], "outputs": [{"label": "Payment per period", "js": "PMT(x[1]/x[3],x[2]*x[3],-x[0])", "xl": "PMT(X2/X4,X3*X4,-X1)", "fmt": "usd"}, {"label": "Remaining balance", "js": "PV(x[1]/x[3],x[2]*x[3]-x[4],-PMT(x[1]/x[3],x[2]*x[3],-x[0]))", "xl": "PV(X2/X4,X3*X4-X5,-PMT(X2/X4,X3*X4,-X1))", "fmt": "usd"}], "q": "Daniel takes a 30-year, $450,000 mortgage at 5.5% a year (annual payments). What is the remaining balance after the sixth payment? (Midterm Q4)", "alt": "How much do I still owe after k payments? How much would it cost to pay off the loan early?"}, {"id": 9, "name": "Loans: growing payments (credit card example)", "special": null, "how": "First growing payment = PV × (r − g) / [1 − ((1 + g)/(1 + r))^n]", "inputs": [{"label": "Amount borrowed", "ex": 16000}, {"label": "Rate per period", "ex": 0.015}, {"label": "Number of periods", "ex": 48}, {"label": "Growth of payments per period", "ex": 0.005}], "outputs": [{"label": "Level payment", "js": "PMT(x[1],x[2],-x[0])", "xl": "PMT(X2,X3,-X1)", "fmt": "usd"}, {"label": "First payment if payments grow", "js": "IF(ABS(x[1]-x[3])\u003c1E-12,x[0]*(1+x[1])/x[2],x[0]*(x[1]-x[3])/(1-((1+x[3])/(1+x[1]))**x[2]))", "xl": "IF(ABS(X2-X4)\u003c1E-12,X1*(1+X2)/X3,X1*(X2-X4)/(1-((1+X4)/(1+X2))^X3))", "fmt": "usd"}, {"label": "Value of the amount after n periods", "js": "x[0]*(1+x[1])**x[2]", "xl": "X1*(1+X2)^X3", "fmt": "usd"}], "q": "You owe $16,000 on a credit card at 1.5% a month and want to repay it in 48 months. What is the monthly payment? What if payments grow 0.5% a month? (Lecture 3–4)", "alt": "Payment that rises with your salary; level vs growing repayment plans."}, {"id": 10, "name": "Rates: EAR from an APR", "special": null, "how": "EAR = (1 + APR/m)^m − 1", "inputs": [{"label": "APR", "ex": 0.0875}, {"label": "Compounding periods per year", "ex": 12}], "outputs": [{"label": "Effective annual rate", "js": "(1+x[0]/x[1])**x[1]-1", "xl": "(1+X1/X2)^X2-1", "fmt": "pct"}, {"label": "EAR with continuous compounding", "js": "EXP(x[0])-1", "xl": "EXP(X1)-1", "fmt": "pct"}, {"label": "Rate per period", "js": "x[0]/x[1]", "xl": "X1/X2", "fmt": "pct"}], "q": "An investment pays 8.75% APR compounded monthly. What is the effective annual rate? (Midterm Q3)", "alt": "Compare loans quoted with different compounding; daily or continuous compounding."}, {"id": 11, "name": "Rates: APR and EAR from a rate per period", "special": null, "how": "APR = rate × periods per year; EAR = (1 + rate)^periods − 1", "inputs": [{"label": "Rate per period", "ex": 0.17}, {"label": "Days per period", "ex": 14}], "outputs": [{"label": "APR", "js": "x[0]*365/x[1]", "xl": "X1*365/X2", "fmt": "pct"}, {"label": "Effective annual rate", "js": "(1+x[0])**(365/x[1])-1", "xl": "(1+X1)^(365/X2)-1", "fmt": "pct"}], "q": "A payday lender charges $17 per $100 for a 14-day loan. What are the APR and the effective annual rate? (Lecture 3–4)", "alt": "Convert a monthly or weekly rate into an annual rate."}, {"id": 12, "name": "Rates: real vs nominal (Fisher)", "special": null, "how": "1 + real = (1 + nominal) / (1 + inflation)", "inputs": [{"label": "Nominal rate", "ex": 0.08}, {"label": "Inflation", "ex": 0.025}], "outputs": [{"label": "Real rate", "js": "(1+x[0])/(1+x[1])-1", "xl": "(1+X1)/(1+X2)-1", "fmt": "pct"}, {"label": "Approximation (nominal − inflation)", "js": "x[0]-x[1]", "xl": "X1-X2", "fmt": "pct"}], "q": "A bond yields 8% and inflation is expected to be 2.5%. What is the real rate of return?", "alt": "How much does inflation erode purchasing power? Real vs nominal cash flows."}, {"id": 13, "name": "Rates: muni vs taxable bond", "special": null, "how": "Compare muni yield with taxable yield × (1 − t)", "inputs": [{"label": "Taxable yield", "ex": 0.05}, {"label": "Muni yield (tax-free)", "ex": 0.04}, {"label": "Tax rate", "ex": 0.2}], "outputs": [{"label": "After-tax taxable yield", "js": "x[0]*(1-x[2])", "xl": "X1*(1-X3)", "fmt": "pct"}, {"label": "Break-even tax rate", "js": "1-x[1]/x[0]", "xl": "1-X2/X1", "fmt": "pct"}, {"label": "Muni advantage (+ = buy muni)", "js": "x[1]-x[0]*(1-x[2])", "xl": "X2-X1*(1-X3)", "fmt": "pct"}], "q": "A Treasury yields 5% and a tax-free municipal bond yields 4%. Your tax rate is 20%. Which should you buy, and at what tax rate are you indifferent? (Lecture 1–2)", "alt": "After-tax yield; break-even tax bracket."}, {"id": 14, "name": "Bonds: price from yield", "special": null, "how": "Price = PV of coupons + PV of face, at yield/m per period", "inputs": [{"label": "Face value", "ex": 1000}, {"label": "Coupon rate (annual)", "ex": 0.09}, {"label": "Years to maturity", "ex": 3}, {"label": "Yield to maturity (APR)", "ex": 0.06}, {"label": "Payments per year", "ex": 2}], "outputs": [{"label": "Price", "js": "PV(x[3]/x[4],x[2]*x[4],-x[0]*x[1]/x[4],-x[0])", "xl": "PV(X4/X5,X3*X5,-X1*X2/X5,-X1)", "fmt": "usd"}, {"label": "Current yield", "js": "x[0]*x[1]/PV(x[3]/x[4],x[2]*x[4],-x[0]*x[1]/x[4],-x[0])", "xl": "X1*X2/PV(X4/X5,X3*X5,-X1*X2/X5,-X1)", "fmt": "pct"}, {"label": "Effective annual yield", "js": "(1+x[3]/x[4])**x[4]-1", "xl": "(1+X4/X5)^X5-1", "fmt": "pct"}, {"label": "Premium (+) or discount (−) to face", "js": "PV(x[3]/x[4],x[2]*x[4],-x[0]*x[1]/x[4],-x[0])-x[0]", "xl": "PV(X4/X5,X3*X5,-X1*X2/X5,-X1)-X1", "fmt": "usd"}], "q": "A three-year bond has a 9% coupon and $1,000 face value. If its yield is 6% and coupons are semiannual, what is its price? (Midterm Q6)", "alt": "Does the bond trade at a premium or discount? What happens to the price if yields rise?"}, {"id": 15, "name": "Bonds: yield from price", "special": null, "how": "YTM = RATE(n × m, coupon/m, −price, face) × m", "inputs": [{"label": "Face value", "ex": 1000}, {"label": "Coupon rate (annual)", "ex": 0.09}, {"label": "Years to maturity", "ex": 4}, {"label": "Price", "ex": 1067.74}, {"label": "Payments per year", "ex": 1}], "outputs": [{"label": "Yield to maturity (APR)", "js": "RATE(x[2]*x[4],x[0]*x[1]/x[4],-x[3],x[0])*x[4]", "xl": "RATE(X3*X5,X1*X2/X5,-X4,X1)*X5", "fmt": "pct"}, {"label": "Yield per period", "js": "RATE(x[2]*x[4],x[0]*x[1]/x[4],-x[3],x[0])", "xl": "RATE(X3*X5,X1*X2/X5,-X4,X1)", "fmt": "pct"}, {"label": "Effective annual yield", "js": "(1+RATE(x[2]*x[4],x[0]*x[1]/x[4],-x[3],x[0]))**x[4]-1", "xl": "(1+RATE(X3*X5,X1*X2/X5,-X4,X1))^X5-1", "fmt": "pct"}, {"label": "Current yield", "js": "x[0]*x[1]/x[3]", "xl": "X1*X2/X4", "fmt": "pct"}], "q": "A four-year bond has a 9% annual coupon, $1,000 face value and costs $1,067.74. What is its yield to maturity? (Midterm Q5)", "alt": "Yield on a semiannual bond; effective annual yield; current yield."}, {"id": 16, "name": "Bonds: one-year holding-period return", "special": null, "how": "HPR = (coupon + P1 − P0) / P0", "inputs": [{"label": "Face value", "ex": 1000}, {"label": "Coupon rate (annual coupons)", "ex": 0.04}, {"label": "Years to maturity now", "ex": 5}, {"label": "Yield now", "ex": 0.06}, {"label": "Yield one year from now", "ex": 0.06}], "outputs": [{"label": "Price now", "js": "PV(x[3],x[2],-x[0]*x[1],-x[0])", "xl": "PV(X4,X3,-X1*X2,-X1)", "fmt": "usd"}, {"label": "Price in one year", "js": "PV(x[4],x[2]-1,-x[0]*x[1],-x[0])", "xl": "PV(X5,X3-1,-X1*X2,-X1)", "fmt": "usd"}, {"label": "Holding-period return", "js": "(x[0]*x[1]+PV(x[4],x[2]-1,-x[0]*x[1],-x[0])-PV(x[3],x[2],-x[0]*x[1],-x[0]))/PV(x[3],x[2],-x[0]*x[1],-x[0])", "xl": "(X1*X2+PV(X5,X3-1,-X1*X2,-X1)-PV(X4,X3,-X1*X2,-X1))/PV(X4,X3,-X1*X2,-X1)", "fmt": "pct"}], "q": "A 4%, five-year bond yields 6% (annual coupons). If the yield is unchanged, what will its price be in a year, and what is the one-year return? (Midterm Q16)", "alt": "Return if yields rise or fall after you buy; why bond prices move toward par."}, {"id": 17, "name": "Bonds: zero-coupon price and yield", "special": null, "how": "Price = face / (1 + y)^n", "inputs": [{"label": "Face value", "ex": 100}, {"label": "Years to maturity", "ex": 5}, {"label": "Yield", "ex": 0.12}, {"label": "Quoted price (for implied yield)", "ex": 56.74}], "outputs": [{"label": "Price", "js": "x[0]/(1+x[2])**x[1]", "xl": "X1/(1+X3)^X2", "fmt": "usd"}, {"label": "Yield implied by quoted price", "js": "(x[0]/x[3])**(1/x[1])-1", "xl": "(X1/X4)^(1/X2)-1", "fmt": "pct"}], "q": "What is the price of a $100 zero-coupon bond maturing in 5 years if the yield is 12%? (Lecture 5–6)", "alt": "Yield implied by a zero's price; holding-period return on a zero."}, {"id": 18, "name": "Bonds: forward / expected future rate", "special": null, "how": "(1 + r2)^2 = (1 + r1)(1 + f)", "inputs": [{"label": "Spot rate, shorter maturity", "ex": 0.045}, {"label": "Shorter maturity (years)", "ex": 1}, {"label": "Spot rate, longer maturity", "ex": 0.055}, {"label": "Longer maturity (years)", "ex": 2}], "outputs": [{"label": "Forward rate between the two dates", "js": "((1+x[2])**x[3]/(1+x[0])**x[1])**(1/(x[3]-x[1]))-1", "xl": "((1+X3)^X4/(1+X1)^X2)^(1/(X4-X2))-1", "fmt": "pct"}], "q": "The one-year spot rate is 4.5% and the two-year rate is 5.5%. Under the expectations theory, what is the expected one-year rate a year from now? (Midterm Q7)", "alt": "Forward rate between years 2 and 3; what the yield curve predicts about future rates."}, {"id": 19, "name": "Bonds: rolling over (implied 2-year yield)", "special": null, "how": "(1 + y2)^2 = (1 + y1)(1 + y1 next year)", "inputs": [{"label": "1-year yield now", "ex": 0.05}, {"label": "1-year yield next year", "ex": 0.03}], "outputs": [{"label": "Annualized 2-year yield", "js": "SQRT((1+x[0])*(1+x[1]))-1", "xl": "SQRT((1+X1)*(1+X2))-1", "fmt": "pct"}], "q": "You buy a 1-year bond at 5% and roll into another 1-year bond next year at 3%. What is your annualized two-year return? (Lecture 5–6)", "alt": "Expectations hypothesis: what should the 2-year yield be?"}, {"id": 20, "name": "Stocks: expected return vs required return", "special": null, "how": "Value = (D1 + P1) / (1 + r)", "inputs": [{"label": "Price today", "ex": 48}, {"label": "Dividend next year", "ex": 4}, {"label": "Price next year", "ex": 52}, {"label": "Required return", "ex": 0.12}], "outputs": [{"label": "Expected holding-period return", "js": "(x[1]+x[2]-x[0])/x[0]", "xl": "(X2+X3-X1)/X1", "fmt": "pct"}, {"label": "Fundamental value", "js": "(x[1]+x[2])/(1+x[3])", "xl": "(X2+X3)/(1+X4)", "fmt": "usd"}, {"label": "Alpha (+ = underpriced)", "js": "(x[1]+x[2]-x[0])/x[0]-x[3]", "xl": "(X2+X3-X1)/X1-X4", "fmt": "pct"}], "q": "A stock trades at $48, will pay a $4 dividend and is expected to sell for $52 next year. Its required return is 12%. Is it a good buy? (Lecture 7–8)", "alt": "Fundamental value of a stock; is the stock under- or overpriced?"}, {"id": 21, "name": "Stocks: Gordon growth model", "special": null, "how": "P0 = D1 / (r − g)", "inputs": [{"label": "Dividend next year D1", "ex": 2}, {"label": "Required return", "ex": 0.08}, {"label": "Growth rate", "ex": 0.04}, {"label": "Market price (for implied r and g)", "ex": 50}], "outputs": [{"label": "Price = D1/(r − g)", "js": "IF(x[1]>x[2],x[0]/(x[1]-x[2]),\"r must exceed g\")", "xl": "IF(X2>X3,X1/(X2-X3),\"r must exceed g\")", "fmt": "usd"}, {"label": "Implied required return = D1/P + g", "js": "x[0]/x[3]+x[2]", "xl": "X1/X4+X3", "fmt": "pct"}, {"label": "Implied growth = r − D1/P", "js": "x[1]-x[0]/x[3]", "xl": "X2-X1/X4", "fmt": "pct"}], "q": "A stock will pay a $2 dividend next year, growing 4% a year forever. If investors require 8%, what is it worth? (Lecture 7–8)", "alt": "What return does the market price imply? What growth is priced in?"}, {"id": 22, "name": "Stocks: growth, PVGO and P/E from ROE", "special": null, "how": "g = b × ROE; PVGO = price − EPS/r", "inputs": [{"label": "EPS next year", "ex": 8}, {"label": "Payout ratio", "ex": 0.25}, {"label": "ROE on new investment", "ex": 0.12}, {"label": "Required return", "ex": 0.1}], "outputs": [{"label": "Growth g = retention × ROE", "js": "(1-x[1])*x[2]", "xl": "(1-X2)*X3", "fmt": "pct"}, {"label": "Price", "js": "IF(x[3]>(1-x[1])*x[2],x[0]*x[1]/(x[3]-(1-x[1])*x[2]),\"r must exceed g\")", "xl": "IF(X4>(1-X2)*X3,X1*X2/(X4-(1-X2)*X3),\"r must exceed g\")", "fmt": "usd"}, {"label": "No-growth value = EPS/r", "js": "x[0]/x[3]", "xl": "X1/X4", "fmt": "usd"}, {"label": "PVGO", "js": "x[0]*x[1]/(x[3]-(1-x[1])*x[2])-x[0]/x[3]", "xl": "X1*X2/(X4-(1-X2)*X3)-X1/X4", "fmt": "usd"}, {"label": "Forward P/E", "js": "x[1]/(x[3]-(1-x[1])*x[2])", "xl": "X2/(X4-(1-X2)*X3)", "fmt": "mult"}], "q": "Apple will earn $8 a share, pay out 25% and reinvest the rest at a 12% ROE. Investors require 10%. What are its value and its PVGO? (Lecture 7–8)", "alt": "Sustainable growth rate; P/E ratio; value of growth opportunities."}, {"id": 23, "name": "Stocks: PVGO from a given growth rate", "special": null, "how": "PVGO = D1/(r − g) − EPS1/r", "inputs": [{"label": "Dividend next year D1", "ex": 3.6}, {"label": "EPS next year", "ex": 7.2}, {"label": "Required return", "ex": 0.12}, {"label": "Growth rate", "ex": 0.08}], "outputs": [{"label": "Price = D1/(r − g)", "js": "x[0]/(x[2]-x[3])", "xl": "X1/(X3-X4)", "fmt": "usd"}, {"label": "No-growth value = EPS/r", "js": "x[1]/x[2]", "xl": "X2/X3", "fmt": "usd"}, {"label": "PVGO", "js": "x[0]/(x[2]-x[3])-x[1]/x[2]", "xl": "X1/(X3-X4)-X2/X3", "fmt": "usd"}], "q": "Winter Co. will pay $3.60 from earnings of $7.20. The required return is 12% and dividends grow 8% a year. What is its PVGO? (Midterm Q9)", "alt": "How much of the price comes from growth?"}, {"id": 24, "name": "Stocks: two-stage dividend growth", "special": null, "how": "Value = PV(dividends years 1…N) + PV(P_N), with P_N = D(N+1)/(r − g)", "inputs": [{"label": "Dividend just paid D0", "ex": 2.5}, {"label": "High growth rate", "ex": 0.15}, {"label": "Years of high growth N", "ex": 3}, {"label": "Long-run growth rate", "ex": 0.03}, {"label": "Required return", "ex": 0.11}], "outputs": [{"label": "Value today", "js": "IF(ABS(x[4]-x[1])\u003c1E-12,x[0]*x[2],x[0]*(1+x[1])/(x[4]-x[1])*(1-((1+x[1])/(1+x[4]))**x[2]))+x[0]*(1+x[1])**x[2]*(1+x[3])/(x[4]-x[3])/(1+x[4])**x[2]", "xl": "IF(ABS(X5-X2)\u003c1E-12,X1*X3,X1*(1+X2)/(X5-X2)*(1-((1+X2)/(1+X5))^X3))+X1*(1+X2)^X3*(1+X4)/(X5-X4)/(1+X5)^X3", "fmt": "usd"}, {"label": "Price at year N", "js": "x[0]*(1+x[1])**x[2]*(1+x[3])/(x[4]-x[3])", "xl": "X1*(1+X2)^X3*(1+X4)/(X5-X4)", "fmt": "usd"}, {"label": "PV of high-growth dividends", "js": "IF(ABS(x[4]-x[1])\u003c1E-12,x[0]*x[2],x[0]*(1+x[1])/(x[4]-x[1])*(1-((1+x[1])/(1+x[4]))**x[2]))", "xl": "IF(ABS(X5-X2)\u003c1E-12,X1*X3,X1*(1+X2)/(X5-X2)*(1-((1+X2)/(1+X5))^X3))", "fmt": "usd"}], "q": "BrightPath just paid $2.50. Dividends grow 15% a year for three years, then 3% forever. At 11%, what is the stock worth? (Midterm Q10)", "alt": "Supernormal growth then a stable rate; price at the end of the high-growth period."}, {"id": 25, "name": "Stocks: dividend growth from book value", "special": null, "how": "g = ROE × (1 − payout)", "inputs": [{"label": "Dividend per share", "ex": 2.4}, {"label": "Earnings per share", "ex": 6}, {"label": "Book value per share", "ex": 40}], "outputs": [{"label": "ROE = EPS / book value", "js": "x[1]/x[2]", "xl": "X2/X3", "fmt": "pct"}, {"label": "Retention = 1 − DPS/EPS", "js": "1-x[0]/x[1]", "xl": "1-X1/X2", "fmt": "pct"}, {"label": "Growth g = ROE × retention", "js": "x[1]/x[2]*(1-x[0]/x[1])", "xl": "X2/X3*(1-X1/X2)", "fmt": "pct"}], "q": "Ridge Co. just paid $2.40 from earnings of $6.00. Book value is $40 a share. What is the expected dividend growth rate? (Midterm Q8)", "alt": "ROE from earnings and book value; retention ratio."}, {"id": 26, "name": "Capital budgeting: NPV of invest now, receive later", "special": null, "how": "NPV = −investment + inflow × annuity factor (r, n years)", "inputs": [{"label": "Investment today", "ex": 50}, {"label": "Cash inflow per year", "ex": 75}, {"label": "Number of years of inflows", "ex": 1}, {"label": "Discount rate", "ex": 0.09}], "outputs": [{"label": "NPV", "js": "-x[0]+x[1]*IF(x[3]==0,x[2],(1-(1+x[3])**-x[2])/x[3])", "xl": "-X1+X2*IF(X4=0,X3,(1-(1+X4)^-X3)/X4)", "fmt": "usd"}, {"label": "PV of the inflows", "js": "x[1]*IF(x[3]==0,x[2],(1-(1+x[3])**-x[2])/x[3])", "xl": "X2*IF(X4=0,X3,(1-(1+X4)^-X3)/X4)", "fmt": "usd"}, {"label": "IRR", "js": "RATE(x[2],x[1],-x[0])", "xl": "RATE(X3,X2,-X1)", "fmt": "pct"}], "q": "You can invest $50 this year and receive $75 next year. The stock market, which has the same risk, returns 9% a year. What is the NPV? (Midterm Q1)", "alt": "Factory or machine: cost today, equal inflows for n years; initial investment and after-tax cash flows for three years."}, {"id": 27, "name": "Capital budgeting: NPV, IRR, payback (cash-flow table)", "special": "cf", "how": "Type the cash flows in the table on the right (years 0–10)", "inputs": [{"label": "Discount rate", "ex": 0.08}], "outputs": [{"label": "NPV", "js": null, "xl": "SUM($H$8:$H$18)", "fmt": "usd"}, {"label": "IRR", "js": null, "xl": "IRR($G$8:$G$18)", "fmt": "pct"}, {"label": "Profitability index = PV(future CF)/investment", "js": null, "xl": "SUM($H$9:$H$18)/-$G$8", "fmt": "num"}, {"label": "Payback (years)", "js": null, "xl": "IF(INDEX($I$8:$I$18,11)\u003c0,\"Never\",(COUNTIF($I$8:$I$18,\"\u003c0\")-1)-INDEX($I$8:$I$18,COUNTIF($I$8:$I$18,\"\u003c0\"))/INDEX($G$8:$G$18,COUNTIF($I$8:$I$18,\"\u003c0\")+1))", "fmt": "yrs"}, {"label": "Discounted payback (years)", "js": null, "xl": "IF(INDEX($J$8:$J$18,11)\u003c0,\"Never\",(COUNTIF($J$8:$J$18,\"\u003c0\")-1)-INDEX($J$8:$J$18,COUNTIF($J$8:$J$18,\"\u003c0\"))/INDEX($H$8:$H$18,COUNTIF($J$8:$J$18,\"\u003c0\")+1))", "fmt": "yrs"}], "q": "A cloud upgrade costs $20m now and $20m next year, then saves $30m in each of years 2 and 3. At 8%, what are its NPV, IRR and payback? (Lecture 9)", "alt": "Accept or reject a project; compare payback with NPV; profitability index."}, {"id": 28, "name": "Capital budgeting: both IRRs from C0, C1, C2", "special": null, "how": "Solve C0 + C1·x + C2·x² = 0 with x = 1/(1 + IRR); n/a = no IRR exists", "inputs": [{"label": "C0", "ex": -1000}, {"label": "C1", "ex": 6100}, {"label": "C2", "ex": -5500}], "outputs": [{"label": "Lower IRR", "js": "MIN(1/((-x[1]+SQRT(x[1]**2-4*x[2]*x[0]))/(2*x[2]))-1,1/((-x[1]-SQRT(x[1]**2-4*x[2]*x[0]))/(2*x[2]))-1)", "xl": "MIN(1/((-X2+SQRT(X2^2-4*X3*X1))/(2*X3))-1,1/((-X2-SQRT(X2^2-4*X3*X1))/(2*X3))-1)", "fmt": "pct"}, {"label": "Higher IRR", "js": "MAX(1/((-x[1]+SQRT(x[1]**2-4*x[2]*x[0]))/(2*x[2]))-1,1/((-x[1]-SQRT(x[1]**2-4*x[2]*x[0]))/(2*x[2]))-1)", "xl": "MAX(1/((-X2+SQRT(X2^2-4*X3*X1))/(2*X3))-1,1/((-X2-SQRT(X2^2-4*X3*X1))/(2*X3))-1)", "fmt": "pct"}], "q": "Project Y has cash flows of −1,000, +6,100 and −5,500. What are its IRRs? (Midterm Q13)", "alt": "Why IRR fails when cash flows change sign twice."}, {"id": 29, "name": "Capital budgeting: one-year free cash flow", "special": null, "how": "FCF = (1 − t) × EBIT + depreciation − capex − ΔNWC", "inputs": [{"label": "Revenue (or EBITDA with costs 0)", "ex": 40}, {"label": "Operating costs excl. depreciation", "ex": 25}, {"label": "Depreciation", "ex": 10}, {"label": "Tax rate", "ex": 0.2}, {"label": "Capital expenditure", "ex": 0}, {"label": "Increase in net working capital", "ex": 0}], "outputs": [{"label": "EBIT", "js": "x[0]-x[1]-x[2]", "xl": "X1-X2-X3", "fmt": "num"}, {"label": "After-tax operating profit", "js": "(x[0]-x[1]-x[2])*(1-x[3])", "xl": "(X1-X2-X3)*(1-X4)", "fmt": "num"}, {"label": "Free cash flow", "js": "(x[0]-x[1]-x[2])*(1-x[3])+x[2]-x[4]-x[5]", "xl": "(X1-X2-X3)*(1-X4)+X3-X5-X6", "fmt": "num"}], "q": "A $100m assembly line adds $40m of revenue and $25m of costs a year, depreciated over 10 years at a 20% tax rate. What is the annual cash flow? (Class 10)", "alt": "Apple's free cash flow; Executive Paper's free cash flow; EBIT vs EBITDA methods."}, {"id": 30, "name": "Capital budgeting: change in net working capital", "special": null, "how": "ΔNWC = Δinventory + Δreceivables − Δpayables", "inputs": [{"label": "Increase in inventory", "ex": 31000}, {"label": "Increase in receivables", "ex": 7000}, {"label": "Increase in payables", "ex": 15000}], "outputs": [{"label": "Change in NWC (+ = cash outflow)", "js": "x[0]+x[1]-x[2]", "xl": "X1+X2-X3", "fmt": "num"}], "q": "Inventories rise $31,000, receivables rise $7,000 and payables rise $15,000. What is the change in net working capital? (Midterm Q14)", "alt": "Cash tied up in working capital; recovery of working capital at the end of a project."}, {"id": 31, "name": "Risk: scenario statistics (scenario table)", "special": "scen", "how": "Type probabilities and returns in the scenario table on the right", "inputs": [], "outputs": [{"label": "Expected return, X", "js": null, "xl": "SUMPRODUCT($G$23:$G$27,$H$23:$H$27)", "fmt": "pct"}, {"label": "Standard deviation, X", "js": null, "xl": "SQRT(SUMPRODUCT($G$23:$G$27,($H$23:$H$27-SUMPRODUCT($G$23:$G$27,$H$23:$H$27))^2))", "fmt": "pct"}, {"label": "Expected return, Y", "js": null, "xl": "SUMPRODUCT($G$23:$G$27,$I$23:$I$27)", "fmt": "pct"}, {"label": "Standard deviation, Y", "js": null, "xl": "SQRT(SUMPRODUCT($G$23:$G$27,($I$23:$I$27-SUMPRODUCT($G$23:$G$27,$I$23:$I$27))^2))", "fmt": "pct"}, {"label": "Correlation X, Y", "js": null, "xl": "SUMPRODUCT($G$23:$G$27,($H$23:$H$27-SUMPRODUCT($G$23:$G$27,$H$23:$H$27))*($I$23:$I$27-SUMPRODUCT($G$23:$G$27,$I$23:$I$27)))/(SQRT(SUMPRODUCT($G$23:$G$27,($H$23:$H$27-SUMPRODUCT($G$23:$G$27,$H$23:$H$27))^2))*SQRT(SUMPRODUCT($G$23:$G$27,($I$23:$I$27-SUMPRODUCT($G$23:$G$27,$I$23:$I$27))^2)))", "fmt": "num"}], "q": "Walmart and Target returns in recession, normal and boom states have probabilities 10%, 50%, 40%. What are their expected returns, standard deviations and correlation? (Lecture 14)", "alt": "Expected return and risk from scenarios; covariance between two stocks."}, {"id": 32, "name": "Risk: two-asset portfolio", "special": null, "how": "σp² = w1²σ1² + w2²σ2² + 2w1w2ρσ1σ2", "inputs": [{"label": "Weight in asset 1", "ex": 0.6}, {"label": "Expected return 1", "ex": 0.08}, {"label": "Expected return 2", "ex": 0.03}, {"label": "Std dev 1", "ex": 0.16}, {"label": "Std dev 2", "ex": 0.08}, {"label": "Correlation", "ex": 0.1}], "outputs": [{"label": "Portfolio expected return", "js": "x[0]*x[1]+(1-x[0])*x[2]", "xl": "X1*X2+(1-X1)*X3", "fmt": "pct"}, {"label": "Portfolio standard deviation", "js": "SQRT(x[0]**2*x[3]**2+(1-x[0])**2*x[4]**2+2*x[0]*(1-x[0])*x[5]*x[3]*x[4])", "xl": "SQRT(X1^2*X4^2+(1-X1)^2*X5^2+2*X1*(1-X1)*X6*X4*X5)", "fmt": "pct"}], "q": "You put 60% in stocks (8%, σ 16%) and 40% in bonds (3%, σ 8%), correlation 0.1. What are the portfolio's expected return and risk? (Lecture 14)", "alt": "Effect of correlation on diversification; leveraged or short positions."}, {"id": 33, "name": "Risk: implied correlation from portfolio risk", "special": null, "how": "Solve the portfolio-variance formula for ρ", "inputs": [{"label": "Weight in asset 1", "ex": 0.25}, {"label": "Std dev 1", "ex": 0.1}, {"label": "Std dev 2", "ex": 0.3}, {"label": "Portfolio std dev", "ex": 0.25}], "outputs": [{"label": "Implied correlation", "js": "(x[3]**2-x[0]**2*x[1]**2-(1-x[0])**2*x[2]**2)/(2*x[0]*(1-x[0])*x[1]*x[2])", "xl": "(X4^2-X1^2*X2^2-(1-X1)^2*X3^2)/(2*X1*(1-X1)*X2*X3)", "fmt": "num"}], "q": "A portfolio is 25% in A (σ 10%) and 75% in B (σ 30%), and its σ is 25%. What is the correlation between A and B? (Final Review Q8)", "alt": "Back out the correlation from a reported portfolio volatility."}, {"id": 34, "name": "Risk: diversification with N stocks", "special": null, "how": "σp² = σ²/N + (1 − 1/N)ρσ²", "inputs": [{"label": "Average stock std dev", "ex": 0.4}, {"label": "Average correlation", "ex": 0.3}, {"label": "Number of stocks N", "ex": 10}], "outputs": [{"label": "Portfolio std dev", "js": "SQRT(x[0]**2/x[2]+(1-1/x[2])*x[1]*x[0]**2)", "xl": "SQRT(X1^2/X3+(1-1/X3)*X2*X1^2)", "fmt": "pct"}, {"label": "Limit as N grows (market risk)", "js": "SQRT(x[1])*x[0]", "xl": "SQRT(X2)*X1", "fmt": "pct"}], "q": "Stocks have σ 40% and average correlation 0.3. What is the risk of an equally weighted portfolio of 10 stocks, and of a very large portfolio?", "alt": "How many stocks do you need to diversify? What risk cannot be diversified away?"}, {"id": 35, "name": "Portfolio: optimal risky (tangency) portfolio, 2 assets", "special": null, "how": "Tangency weights maximize the Sharpe ratio; y* is where the indifference curve touches the CAL", "inputs": [{"label": "Expected return 1", "ex": 0.1}, {"label": "Expected return 2", "ex": 0.15}, {"label": "Std dev 1", "ex": 0.2}, {"label": "Std dev 2", "ex": 0.3}, {"label": "Correlation", "ex": 0.3}, {"label": "Risk-free rate", "ex": 0.04}, {"label": "Risk aversion A", "ex": 4}], "outputs": [{"label": "Weight in asset 1", "js": "((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])", "xl": "((X1-X6)*X4^2-(X2-X6)*X5*X3*X4)/((X1-X6)*X4^2+(X2-X6)*X3^2-(X1-X6+X2-X6)*X5*X3*X4)", "fmt": "pct"}, {"label": "Tangency expected return", "js": "(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))*x[0]+(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))*x[1]", "xl": "W*X1+(1-W)*X2", "fmt": "pct"}, {"label": "Tangency std dev", "js": "SQRT((((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))**2*x[2]**2+(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))**2*x[3]**2+2*(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))*(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))*x[4]*x[2]*x[3])", "xl": "SQRT(W^2*X3^2+(1-W)^2*X4^2+2*W*(1-W)*X5*X3*X4)", "fmt": "pct"}, {"label": "Sharpe ratio", "js": "((((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))*x[0]+(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))*x[1]-x[5])/SQRT((((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))**2*x[2]**2+(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))**2*x[3]**2+2*(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))*(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))*x[4]*x[2]*x[3])", "xl": "(W*X1+(1-W)*X2-X6)/SQRT(W^2*X3^2+(1-W)^2*X4^2+2*W*(1-W)*X5*X3*X4)", "fmt": "num"}, {"label": "Optimal weight in risky y* = (E − Rf)/(Aσ²)", "js": "((((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))*x[0]+(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))*x[1]-x[5])/(x[6]*((((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))**2*x[2]**2+(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))**2*x[3]**2+2*(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3]))*(1-(((x[0]-x[5])*x[3]**2-(x[1]-x[5])*x[4]*x[2]*x[3])/((x[0]-x[5])*x[3]**2+(x[1]-x[5])*x[2]**2-(x[0]-x[5]+x[1]-x[5])*x[4]*x[2]*x[3])))*x[4]*x[2]*x[3]))", "xl": "(W*X1+(1-W)*X2-X6)/(X7*(W^2*X3^2+(1-W)^2*X4^2+2*W*(1-W)*X5*X3*X4))", "fmt": "pct"}], "q": "Two stocks: 10% (σ 20%) and 15% (σ 30%), correlation 0.3, risk-free rate 4%. What is the optimal risky portfolio, and how much should an investor with A = 4 put in it? (Lecture 15–16)", "alt": "Maximum Sharpe ratio portfolio; where the indifference curve touches the CAL."}, {"id": 36, "name": "Portfolio: capital allocation line", "special": null, "how": "E = Rf + y(E_risky − Rf); σ = yσ_risky", "inputs": [{"label": "Risky portfolio expected return", "ex": 0.08}, {"label": "Risky portfolio std dev", "ex": 0.18}, {"label": "Risk-free rate", "ex": 0.02}, {"label": "Target expected return", "ex": 0.11}], "outputs": [{"label": "Weight in the risky portfolio", "js": "(x[3]-x[2])/(x[0]-x[2])", "xl": "(X4-X3)/(X1-X3)", "fmt": "num"}, {"label": "Std dev at the target", "js": "ABS((x[3]-x[2])/(x[0]-x[2]))*x[1]", "xl": "ABS((X4-X3)/(X1-X3))*X2", "fmt": "pct"}, {"label": "Sharpe ratio", "js": "(x[0]-x[2])/x[1]", "xl": "(X1-X3)/X2", "fmt": "num"}], "q": "Stocks offer 8% with σ 18% and the risk-free rate is 2%. How do you reach an 11% expected return, and what risk do you take? (Lecture 15–16)", "alt": "Mixing T-bills with the market; borrowing to invest; Sharpe ratio."}, {"id": 37, "name": "Portfolio: utility score", "special": null, "how": "U = E[R] − ½ × A × σ²", "inputs": [{"label": "Expected return", "ex": 0.13}, {"label": "Std dev", "ex": 0.2}, {"label": "Risk aversion A", "ex": 2}], "outputs": [{"label": "Utility U = E − ½Aσ²", "js": "x[0]-0.5*x[2]*x[1]**2", "xl": "X1-0.5*X3*X2^2", "fmt": "dec4"}], "q": "An investor with risk aversion A = 2 compares a stock with 13% expected return and σ 20%. What is its utility score? (Lecture 15–16)", "alt": "Which investment does a more risk-averse investor prefer? Certainty-equivalent return."}, {"id": 38, "name": "CAPM: required return and alpha", "special": null, "how": "E[R] = Rf + β(E[Rm] − Rf)", "inputs": [{"label": "Risk-free rate", "ex": 0.02}, {"label": "Expected market return", "ex": 0.1}, {"label": "Beta", "ex": 0.85}, {"label": "Your expected return (for alpha)", "ex": 0.11}], "outputs": [{"label": "Required return", "js": "x[0]+x[2]*(x[1]-x[0])", "xl": "X1+X3*(X2-X1)", "fmt": "pct"}, {"label": "Alpha = expected − required (+ = buy/accept)", "js": "x[3]-(x[0]+x[2]*(x[1]-x[0]))", "xl": "X4-(X1+X3*(X2-X1))", "fmt": "pct"}, {"label": "Market risk premium", "js": "x[1]-x[0]", "xl": "X2-X1", "fmt": "pct"}], "q": "A project has beta 0.85 and an expected return of 11%. The risk-free rate is 2% and the market returns 10%. Should it be accepted? (Lecture 17)", "alt": "Required return on a stock; is a stock above or below the SML?"}, {"id": 39, "name": "CAPM: beta from correlation and volatility", "special": null, "how": "β = Cov(i, m)/Var(m) = ρσi/σm", "inputs": [{"label": "Correlation with market", "ex": 0.5}, {"label": "Stock std dev", "ex": 0.9}, {"label": "Market std dev", "ex": 0.15}], "outputs": [{"label": "Beta = ρσi/σm", "js": "x[0]*x[1]/x[2]", "xl": "X1*X2/X3", "fmt": "num"}, {"label": "Share of risk that is systematic (ρ²)", "js": "x[0]**2", "xl": "X1^2", "fmt": "pct"}], "q": "A stock has 90% volatility and a 0.5 correlation with the market, whose volatility is 15%. What is its beta? (Lecture 17)", "alt": "Systematic vs idiosyncratic risk; beta from covariance."}, {"id": 40, "name": "Cost of capital: unlever and relever beta", "special": null, "how": "βA = βE / [1 + (1 − t)D/E]; debt beta 0", "inputs": [{"label": "Equity beta", "ex": 0.58}, {"label": "Current D/E", "ex": 0.4265}, {"label": "Current tax rate", "ex": 0.21}, {"label": "Target D/E", "ex": 0.25}, {"label": "Target tax rate", "ex": 0.24}], "outputs": [{"label": "Asset beta (with taxes)", "js": "x[0]/(1+(1-x[2])*x[1])", "xl": "X1/(1+(1-X3)*X2)", "fmt": "num"}, {"label": "Relevered equity beta", "js": "x[0]/(1+(1-x[2])*x[1])*(1+(1-x[4])*x[3])", "xl": "X1/(1+(1-X3)*X2)*(1+(1-X5)*X4)", "fmt": "num"}, {"label": "Asset beta (no taxes) = βE × E/V", "js": "x[0]/(1+x[1])", "xl": "X1/(1+X2)", "fmt": "num"}], "q": "Kroger has an equity beta of 0.58, D/E 0.43 and a 21% tax rate. What is its asset beta, and what equity beta would it have at D/E 0.25? (Lecture 18)", "alt": "Pure-play beta for a new division; relevering to a target capital structure."}, {"id": 41, "name": "Cost of capital: WACC", "special": null, "how": "WACC = E/V·rE + D/V·rD·(1 − t)", "inputs": [{"label": "Equity value", "ex": 403000}, {"label": "Debt value", "ex": 58500}, {"label": "Cost of equity", "ex": 0.093}, {"label": "Cost of debt", "ex": 0.052}, {"label": "Tax rate", "ex": 0.244}], "outputs": [{"label": "WACC (after-tax)", "js": "x[0]/(x[0]+x[1])*x[2]+x[1]/(x[0]+x[1])*x[3]*(1-x[4])", "xl": "X1/(X1+X2)*X3+X2/(X1+X2)*X4*(1-X5)", "fmt": "pct"}, {"label": "Pre-tax WACC (return on assets)", "js": "x[0]/(x[0]+x[1])*x[2]+x[1]/(x[0]+x[1])*x[3]", "xl": "X1/(X1+X2)*X3+X2/(X1+X2)*X4", "fmt": "pct"}, {"label": "Debt ratio D/V", "js": "x[1]/(x[0]+x[1])", "xl": "X2/(X1+X2)", "fmt": "pct"}], "q": "Home Depot has $403bn of equity and $58.5bn of debt, a 9.3% cost of equity, a 5.2% cost of debt and a 24.4% tax rate. What is its WACC? (Lecture 18)", "alt": "Discount rate for an average-risk project; effect of the tax shield on WACC."}, {"id": 42, "name": "Cost of capital: promised vs expected yield", "special": null, "how": "Expected yield uses expected, not promised, cash flows", "inputs": [{"label": "Bond price", "ex": 890}, {"label": "Coupon rate", "ex": 0.1}, {"label": "Years to maturity", "ex": 3}, {"label": "Default probability, final year (zero recovery)", "ex": 0.05}, {"label": "Face value", "ex": 1000}], "outputs": [{"label": "Promised yield", "js": "RATE(x[2],x[4]*x[1],-x[0],x[4])", "xl": "RATE(X3,X5*X2,-X1,X5)", "fmt": "pct"}, {"label": "Expected yield (use as cost of debt)", "js": "RATE(x[2],x[4]*x[1],-x[0],(1-x[3])*(x[4]*x[1]+x[4])-x[4]*x[1])", "xl": "RATE(X3,X5*X2,-X1,(1-X4)*(X5*X2+X5)-X5*X2)", "fmt": "pct"}], "q": "A 3-year, 10% bond sells for $890 and has a 5% chance of defaulting in year 3 with no recovery. What are its promised and expected yields? (Lecture 18)", "alt": "Cost of debt for risky borrowers; yield spread vs expected return."}, {"id": 43, "name": "Capital structure: M&M cost of equity and beta", "special": null, "how": "rE = rA + D/E(rA − rD); βE = βA + D/E(βA − βD)", "inputs": [{"label": "Return on assets rA", "ex": 0.1}, {"label": "Cost of debt rD", "ex": 0.06}, {"label": "D/E", "ex": 0.5}, {"label": "Asset beta", "ex": 1}, {"label": "Debt beta", "ex": 0}], "outputs": [{"label": "Cost of equity rE", "js": "x[0]+x[2]*(x[0]-x[1])", "xl": "X1+X3*(X1-X2)", "fmt": "pct"}, {"label": "WACC (no taxes) = rA", "js": "(x[0]+x[2]*(x[0]-x[1]))/(1+x[2])+x[2]/(1+x[2])*x[1]", "xl": "(X1+X3*(X1-X2))/(1+X3)+X3/(1+X3)*X2", "fmt": "pct"}, {"label": "Equity beta", "js": "x[3]+x[2]*(x[3]-x[4])", "xl": "X4+X3*(X4-X5)", "fmt": "num"}], "q": "A firm's assets return 10%, debt costs 6%, and D/E is 0.5. What is its cost of equity under M&M? (Lecture 20–21)", "alt": "Levered beta; why WACC stays constant without taxes."}, {"id": 44, "name": "Capital structure: perpetual debt tax shield (recap)", "special": null, "how": "VL = VU + tD", "inputs": [{"label": "Unlevered firm value", "ex": 8000}, {"label": "Perpetual debt issued", "ex": 1000}, {"label": "Tax rate", "ex": 0.2}, {"label": "Shares outstanding", "ex": 100}], "outputs": [{"label": "PV(tax shield) = tD", "js": "x[2]*x[1]", "xl": "X3*X2", "fmt": "usd"}, {"label": "Levered value", "js": "x[0]+x[2]*x[1]", "xl": "X1+X3*X2", "fmt": "usd"}, {"label": "Share price after announcement", "js": "(x[0]+x[2]*x[1])/x[3]", "xl": "(X1+X3*X2)/X4", "fmt": "usd"}, {"label": "Shares repurchased", "js": "x[1]/((x[0]+x[2]*x[1])/x[3])", "xl": "X2/((X1+X3*X2)/X4)", "fmt": "num"}], "q": "Anand is worth $8,000 unlevered and issues $1,000 of perpetual debt at a 20% tax rate to buy back shares. What is the new share price? (Lecture 21–22)", "alt": "Value of the interest tax shield; leveraged recapitalization."}, {"id": 45, "name": "Capital structure: APV with growth", "special": null, "how": "VL = FCF/(rA − g) + t × interest/(rA − g)", "inputs": [{"label": "Unlevered FCF next year", "ex": 200}, {"label": "Return on assets rA", "ex": 0.06}, {"label": "Growth rate", "ex": 0.02}, {"label": "Interest expense next year", "ex": 40}, {"label": "Tax rate", "ex": 0.25}], "outputs": [{"label": "Unlevered value", "js": "x[0]/(x[1]-x[2])", "xl": "X1/(X2-X3)", "fmt": "usd"}, {"label": "PV(tax shields)", "js": "x[3]*x[4]/(x[1]-x[2])", "xl": "X4*X5/(X2-X3)", "fmt": "usd"}, {"label": "Levered value (APV)", "js": "x[0]/(x[1]-x[2])+x[3]*x[4]/(x[1]-x[2])", "xl": "X1/(X2-X3)+X4*X5/(X2-X3)", "fmt": "usd"}], "q": "A firm's FCF of $200 grows 2% a year; its cost of capital is 6%. It adds debt with $40 of interest next year, also growing 2%, at a 25% tax rate. What is it worth? (Final Review Q4)", "alt": "Adjusted present value; growing tax shields."}, {"id": 46, "name": "Market efficiency: Jensen’s alpha and Sharpe ratio", "special": null, "how": "α = R − [Rf + β(Rm − Rf)]", "inputs": [{"label": "Fund return", "ex": 0.095}, {"label": "Fund beta", "ex": 0.9}, {"label": "Fund std dev", "ex": 0.16}, {"label": "Risk-free rate", "ex": 0.043}, {"label": "Market return", "ex": 0.099}], "outputs": [{"label": "CAPM benchmark return", "js": "x[3]+x[1]*(x[4]-x[3])", "xl": "X4+X2*(X5-X4)", "fmt": "pct"}, {"label": "Jensen’s alpha", "js": "x[0]-(x[3]+x[1]*(x[4]-x[3]))", "xl": "X1-(X4+X2*(X5-X4))", "fmt": "pct"}, {"label": "Sharpe ratio", "js": "(x[0]-x[3])/x[2]", "xl": "(X1-X4)/X3", "fmt": "num"}], "q": "A fund with beta 0.9 and σ 16% returned 9.5% while T-bills paid 4.3% and the market 9.9%. Did it beat the market? (Lecture 19)", "alt": "Evaluate a fund manager; risk-adjusted performance."}, {"id": 47, "name": "Arbitrage: convertible bond", "special": null, "how": "Bond = conversion ratio × stock", "inputs": [{"label": "Convertible bond price", "ex": 1000}, {"label": "Conversion ratio (shares per bond)", "ex": 4}, {"label": "Stock price", "ex": 275}], "outputs": [{"label": "No-arbitrage stock price", "js": "x[0]/x[1]", "xl": "X1/X2", "fmt": "usd"}, {"label": "Arbitrage profit per bond (short shares, buy bond)", "js": "x[1]*x[2]-x[0]", "xl": "X2*X3-X1", "fmt": "usd"}], "q": "A $1,000 bond converts into 4 shares; the stock trades at $275. What should the stock price be, and what arbitrage is available? (Lecture 19)", "alt": "Law of one price; spotting mispriced securities."}, {"id": 48, "name": "Options: Black–Scholes", "special": null, "how": "d1 = [ln(S/K) + (r + σ²/2)T] / (σ√T)", "inputs": [{"label": "Stock price S", "ex": 49}, {"label": "Strike K", "ex": 50}, {"label": "Risk-free rate", "ex": 0.05}, {"label": "Time to maturity (years)", "ex": 0.38461538461538464}, {"label": "Volatility", "ex": 0.2}], "outputs": [{"label": "Call price", "js": "x[0]*NORMSDIST(((LN(x[0]/x[1])+(x[2]+x[4]**2/2)*x[3])/(x[4]*SQRT(x[3]))))-x[1]*EXP(-x[2]*x[3])*NORMSDIST(((LN(x[0]/x[1])+(x[2]+x[4]**2/2)*x[3])/(x[4]*SQRT(x[3])))-x[4]*SQRT(x[3]))", "xl": "X1*NORMSDIST(D1)-X2*EXP(-X3*X4)*NORMSDIST(D1-X5*SQRT(X4))", "fmt": "usd"}, {"label": "Put price", "js": "x[0]*NORMSDIST(((LN(x[0]/x[1])+(x[2]+x[4]**2/2)*x[3])/(x[4]*SQRT(x[3]))))-x[1]*EXP(-x[2]*x[3])*NORMSDIST(((LN(x[0]/x[1])+(x[2]+x[4]**2/2)*x[3])/(x[4]*SQRT(x[3])))-x[4]*SQRT(x[3]))-x[0]+x[1]*EXP(-x[2]*x[3])", "xl": "X1*NORMSDIST(D1)-X2*EXP(-X3*X4)*NORMSDIST(D1-X5*SQRT(X4))-X1+X2*EXP(-X3*X4)", "fmt": "usd"}, {"label": "Call delta N(d1)", "js": "NORMSDIST(((LN(x[0]/x[1])+(x[2]+x[4]**2/2)*x[3])/(x[4]*SQRT(x[3]))))", "xl": "NORMSDIST(D1)", "fmt": "dec4"}, {"label": "d1", "js": "((LN(x[0]/x[1])+(x[2]+x[4]**2/2)*x[3])/(x[4]*SQRT(x[3])))", "xl": "D1", "fmt": "dec4"}, {"label": "d2", "js": "((LN(x[0]/x[1])+(x[2]+x[4]**2/2)*x[3])/(x[4]*SQRT(x[3])))-x[4]*SQRT(x[3])", "xl": "D1-X5*SQRT(X4)", "fmt": "dec4"}], "q": "A stock is at $49, the strike is $50, the risk-free rate 5%, volatility 20% and maturity 20 weeks. What are the call price and delta? (Final Review Q5)", "alt": "Put price from put–call parity; hedge ratio."}, {"id": 49, "name": "Options: payoff and profit at expiry", "special": null, "how": "Straddle breakevens: K ± (call + put premiums)", "inputs": [{"label": "Stock price at expiry", "ex": 75}, {"label": "Strike", "ex": 60}, {"label": "Call premium", "ex": 6}, {"label": "Put premium", "ex": 4}], "outputs": [{"label": "Call payoff", "js": "MAX(x[0]-x[1],0)", "xl": "MAX(X1-X2,0)", "fmt": "usd"}, {"label": "Put payoff", "js": "MAX(x[1]-x[0],0)", "xl": "MAX(X2-X1,0)", "fmt": "usd"}, {"label": "Long call profit", "js": "MAX(x[0]-x[1],0)-x[2]", "xl": "MAX(X1-X2,0)-X3", "fmt": "usd"}, {"label": "Long put profit", "js": "MAX(x[1]-x[0],0)-x[3]", "xl": "MAX(X2-X1,0)-X4", "fmt": "usd"}, {"label": "Straddle profit (call + put)", "js": "MAX(x[0]-x[1],0)+MAX(x[1]-x[0],0)-x[2]-x[3]", "xl": "MAX(X1-X2,0)+MAX(X2-X1,0)-X3-X4", "fmt": "usd"}], "q": "You buy a straddle with a $60 strike for $6 (call) + $4 (put). What is your profit if the stock ends at $75? (Final Review Q5)", "alt": "Breakeven stock prices; call vs put payoffs."}];
+const SPEC = {"TVM: present value of a future amount": {"lec": "Lectures 3–4", "topic": [["present value", 3], ["worth today", 4], ["set aside", 4], ["how much must", 2], ["pension", 2], ["today", 1]], "inputs": [{"unit": "a", "kws": ["pay", "receive", "must", "need", "worth"], "def": "", "tr": ""}, {"unit": "r", "kws": ["rate", "interest", "discount", "if"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year"], "def": "", "tr": ""}]}, "TVM: future value of an amount today": {"lec": "Lectures 3–4", "topic": [["future value", 4], ["would it be worth", 4], ["grow to", 4], ["worth in", 3], ["invested", 2], ["will it be worth", 4]], "inputs": [{"unit": "a", "kws": ["$", "invest", "deposit", "bought", "today"], "def": "", "tr": ""}, {"unit": "r", "kws": ["rate", "interest", "at"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year", "for"], "def": "", "tr": ""}]}, "TVM: rate needed (solve for r)": {"lec": "Lectures 3–4", "topic": [["what annual rate", 5], ["what rate", 4], ["rate is it paying", 5], ["return needed", 4], ["what return", 3], ["repay", 2]], "inputs": [{"unit": "a", "kws": ["raise", "today", "borrow", "now", "invest"], "def": "", "tr": ""}, {"unit": "a", "kws": ["repay", "receive", "grow", "pay back", "will be"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year"], "def": "", "tr": ""}]}, "TVM: years needed (solve for n)": {"lec": "Lectures 3–4", "topic": [["how long", 6], ["how many years", 6], ["will it take", 5], ["at what age", 6], ["double", 2], ["retire", 1]], "inputs": [{"unit": "a", "kws": ["has", "today", "now", "invest"], "def": "", "tr": ""}, {"unit": "a", "kws": ["need", "target", "reach", "want"], "def": "", "tr": ""}, {"unit": "r", "kws": ["earn", "rate", "return", "if"], "def": "", "tr": ""}]}, "TVM: annuity (level or growing payments)": {"lec": "Lectures 3–4", "topic": [["annuity", 4], ["each year", 2], ["a year", 2], ["per year", 1], ["installment", 2], ["lottery", 3], ["payments start", 3], ["live", 2], ["saved", 2], ["retirement account", 3], ["starting one year", 3], ["after you retire", 2]], "inputs": [{"unit": "a", "kws": ["$", "income", "payment", "receive", "each"], "def": "", "tr": ""}, {"unit": "r", "kws": ["interest", "rate", "at"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year", "payments", "live", "for"], "def": "", "tr": ""}, {"unit": "r", "kws": ["grow", "growth", "increase"], "def": 0, "tr": ""}]}, "TVM: perpetuity and growing perpetuity": {"lec": "Lectures 3–4", "topic": [["forever", 4], ["perpetuity", 5], ["perpetual", 3], ["preferred", 3], ["consol", 4]], "inputs": [{"unit": "a", "kws": ["pays", "dividend", "payment", "$"], "def": "", "tr": ""}, {"unit": "r", "kws": ["rate", "discount", "require", "and the"], "def": "", "tr": ""}, {"unit": "r", "kws": ["grow", "growth"], "def": 0, "tr": ""}]}, "Loans: payment on a loan or mortgage": {"lec": "Lectures 3–4", "topic": [["monthly payment", 4], ["mortgage", 2], ["loan", 2], ["car loan", 3], ["what is the payment", 3], ["total interest", 3]], "inputs": [{"unit": "a", "kws": ["$", "mortgage", "loan", "borrow"], "def": "", "tr": ""}, {"unit": "r", "kws": ["apr", "rate", "interest", "at"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year"], "def": "", "tr": ""}, {"unit": "n", "kws": ["payments per year"], "def": "M", "tr": ""}]}, "Loans: remaining balance after some payments": {"lec": "Lectures 3–4", "topic": [["remaining balance", 6], ["balance", 3], ["still owe", 5], ["pay off", 2], ["installment", 1]], "inputs": [{"unit": "a", "kws": ["$", "mortgage", "loan"], "def": "", "tr": ""}, {"unit": "r", "kws": ["rate", "interest", "at"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year"], "def": "", "tr": ""}, {"unit": "n", "kws": ["payments per year"], "def": "M", "tr": ""}, {"unit": "n", "kws": ["after", "payment", "installment"], "def": "", "tr": ""}]}, "Loans: growing payments (credit card example)": {"lec": "Lectures 3–4", "topic": [["credit card", 5], ["payments grow", 3], ["a month", 2], ["per month", 2], ["owe", 2]], "inputs": [{"unit": "a", "kws": ["$", "owe", "borrow"], "def": "", "tr": ""}, {"unit": "r", "kws": ["month", "rate", "at"], "def": "", "tr": ""}, {"unit": "n", "kws": ["month", "period"], "def": "", "tr": ""}, {"unit": "r", "kws": ["grow"], "def": 0, "tr": ""}]}, "Rates: EAR from an APR": {"lec": "Lectures 3–4", "topic": [["compounded", 4], ["effective annual", 3], ["apr", 3], [" ear", 2], ["compounding", 3]], "inputs": [{"unit": "r", "kws": ["apr", "at", "pays", "rate"], "def": "", "tr": ""}, {"unit": "n", "kws": ["times", "periods"], "def": "M", "tr": ""}]}, "Rates: APR and EAR from a rate per period": {"lec": "Lectures 3–4", "topic": [["payday", 5], ["per $100", 5], ["-day", 2], ["days", 2]], "inputs": [{"unit": "x", "kws": ["charges", "fee", "per"], "def": "", "tr": "P"}, {"unit": "n", "kws": ["day"], "def": "", "tr": ""}]}, "Rates: real vs nominal (Fisher)": {"lec": "Lectures 3–4", "topic": [["inflation", 4], ["real rate", 5], ["real return", 5], ["purchasing power", 3]], "inputs": [{"unit": "r", "kws": ["yield", "nominal", "return", "pays", "earn"], "def": "", "tr": ""}, {"unit": "r", "kws": ["inflation"], "def": "", "tr": ""}]}, "Rates: muni vs taxable bond": {"lec": "Lectures 1–2", "topic": [["muni", 5], ["municipal", 5], ["tax-free", 5], ["tax free", 5], ["taxable", 3]], "inputs": [{"unit": "r", "kws": ["treasury", "taxable", "corporate"], "def": "", "tr": ""}, {"unit": "r", "kws": ["muni", "municipal", "tax-free"], "def": "", "tr": ""}, {"unit": "r", "kws": ["tax rate", "bracket", "your tax"], "def": "", "tr": ""}]}, "Bonds: price from yield": {"lec": "Lectures 5–6", "topic": [["bond", 2], ["coupon", 2], ["price of the bond", 3], ["what is its price", 4], ["calculate the price", 4], ["yield to maturity on the bond is", 4], ["if its yield", 3], ["semiannual", 1], ["price", 1]], "inputs": [{"unit": "a", "kws": ["face", "par"], "def": 1000, "tr": ""}, {"unit": "r", "kws": ["coupon"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year", "maturity"], "def": "", "tr": ""}, {"unit": "r", "kws": ["yield", "ytm", "is"], "def": "", "tr": ""}, {"unit": "n", "kws": ["payments per year"], "def": "S", "tr": ""}]}, "Bonds: yield from price": {"lec": "Lectures 5–6", "topic": [["yield to maturity", 2], ["ytm", 2], ["priced at", 3], ["current price", 3], ["costs $", 2], ["what is its yield", 4], ["calculate the yield", 4], ["bond", 1], ["coupon", 1]], "inputs": [{"unit": "a", "kws": ["face", "par"], "def": 1000, "tr": ""}, {"unit": "r", "kws": ["coupon"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year", "maturity"], "def": "", "tr": ""}, {"unit": "a", "kws": ["price", "cost", "priced", "sells"], "def": "", "tr": ""}, {"unit": "n", "kws": ["payments per year"], "def": "S", "tr": ""}]}, "Bonds: one-year holding-period return": {"lec": "Lectures 5–6", "topic": [["one year later", 5], ["a year later", 5], ["in a year", 3], ["total return", 4], ["held the bond", 4], ["holding-period", 4], ["holding period", 4], ["one-year return", 5], ["unchanged", 3]], "inputs": [{"unit": "a", "kws": ["face", "par"], "def": 1000, "tr": ""}, {"unit": "r", "kws": ["coupon", "a"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year"], "def": "", "tr": ""}, {"unit": "r", "kws": ["yield", "yields"], "def": "", "tr": ""}, {"unit": "r", "kws": ["later", "next year", "from now"], "def": "U4", "tr": ""}]}, "Bonds: zero-coupon price and yield": {"lec": "Lectures 5–6", "topic": [["zero-coupon", 10], ["zero coupon", 10], ["zero", 2]], "inputs": [{"unit": "a", "kws": ["face", "$"], "def": 1000, "tr": ""}, {"unit": "n", "kws": ["year", "matur"], "def": "", "tr": ""}, {"unit": "r", "kws": ["yield", "rate", "if"], "def": "", "tr": ""}, {"unit": "a", "kws": ["price", "sells", "costs"], "def": "", "tr": ""}]}, "Bonds: forward / expected future rate": {"lec": "Lectures 5–6", "topic": [["expectations", 4], ["spot", 4], ["forward", 4], ["one-year rate in one year", 5], ["expected one-year", 4]], "inputs": [{"unit": "r", "kws": ["one-year", "1-year", "r1", "short"], "def": "", "tr": ""}, {"unit": "n", "kws": ["zz-none"], "def": 1, "tr": ""}, {"unit": "r", "kws": ["two-year", "2-year", "r2", "long"], "def": "", "tr": ""}, {"unit": "n", "kws": ["zz-none"], "def": 2, "tr": ""}]}, "Bonds: rolling over (implied 2-year yield)": {"lec": "Lectures 5–6", "topic": [["roll", 5], ["rolling", 5]], "inputs": [{"unit": "r", "kws": ["buy", "now", "first"], "def": "", "tr": ""}, {"unit": "r", "kws": ["next year", "roll", "into"], "def": "", "tr": ""}]}, "Stocks: expected return vs required return": {"lec": "Lectures 7–8", "topic": [["good buy", 4], ["expected to sell", 4], ["sell for", 3], ["underpriced", 3], ["overpriced", 3], ["price next year", 3], ["trades at", 1]], "inputs": [{"unit": "a", "kws": ["trades", "price", "costs", "currently"], "def": "", "tr": ""}, {"unit": "a", "kws": ["dividend"], "def": "", "tr": ""}, {"unit": "a", "kws": ["sell", "next year", "expected to"], "def": "", "tr": ""}, {"unit": "r", "kws": ["require", "required"], "def": "", "tr": ""}]}, "Stocks: Gordon growth model": {"lec": "Lectures 7–8", "topic": [["dividend", 2], ["growing", 2], ["grow", 1], ["constant", 2], ["forever", 1], ["require", 1], ["what is it worth", 1]], "inputs": [{"unit": "a", "kws": ["dividend", "pay"], "def": "", "tr": ""}, {"unit": "r", "kws": ["require", "required", "investors"], "def": "", "tr": ""}, {"unit": "r", "kws": ["grow", "growth"], "def": "", "tr": ""}, {"unit": "a", "kws": ["price", "trades"], "def": "", "tr": ""}]}, "Stocks: growth, PVGO and P/E from ROE": {"lec": "Lectures 7–8", "topic": [["roe", 5], ["return on equity", 5], ["pay out", 3], ["pays out", 3], ["payout", 3], ["reinvest", 3], ["plowback", 3]], "inputs": [{"unit": "a", "kws": ["earn", "eps", "earnings"], "def": "", "tr": ""}, {"unit": "r", "kws": ["pay out", "payout", "pays out"], "def": "", "tr": ""}, {"unit": "r", "kws": ["roe", "return on equity"], "def": "", "tr": ""}, {"unit": "r", "kws": ["require", "required"], "def": "", "tr": ""}]}, "Stocks: PVGO from a given growth rate": {"lec": "Lectures 7–8", "topic": [["pvgo", 5], ["growth opportunities", 5], ["present value of growth", 5], ["earnings of", 2]], "inputs": [{"unit": "a", "kws": ["dividend", "pay"], "def": "", "tr": ""}, {"unit": "a", "kws": ["earnings", "eps"], "def": "", "tr": ""}, {"unit": "r", "kws": ["required", "require", "return"], "def": "", "tr": ""}, {"unit": "r", "kws": ["grow", "growing"], "def": "", "tr": ""}]}, "Stocks: two-stage dividend growth": {"lec": "Lectures 7–8", "topic": [["thereafter", 5], ["then 3", 3], ["then", 1], ["for the next", 3], ["years, then", 4], ["supernormal", 5], ["for three years", 2], ["for two years", 2], ["just paid", 1]], "inputs": [{"unit": "a", "kws": ["paid", "dividend"], "def": "", "tr": ""}, {"unit": "r", "kws": ["grow", "growth", "expect"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year", "next", "for"], "def": "", "tr": ""}, {"unit": "r", "kws": ["then", "thereafter", "after"], "def": "", "tr": ""}, {"unit": "r", "kws": ["required", "require", "at"], "def": "", "tr": ""}]}, "Stocks: dividend growth from book value": {"lec": "Lectures 7–8", "topic": [["book value", 6], ["growth rate in dividends", 3]], "inputs": [{"unit": "a", "kws": ["dividend", "paid"], "def": "", "tr": ""}, {"unit": "a", "kws": ["earnings", "eps", "from"], "def": "", "tr": ""}, {"unit": "a", "kws": ["book"], "def": "", "tr": ""}]}, "Capital budgeting: NPV of invest now, receive later": {"lec": "Lectures 9–11", "topic": [["npv", 4], ["net present value", 4], ["invest $", 2], ["initial investment", 3], ["inflow", 3], ["generate", 2], ["receive", 1], ["costs $", 2], ["opportunity cost", 2], ["factory", 2]], "inputs": [{"unit": "a", "kws": ["invest", "initial investment", "costs", "cost", "need"], "def": "", "tr": ""}, {"unit": "a", "kws": ["receive", "generate", "inflow", "cash flow", "produce"], "def": "", "tr": ""}, {"unit": "n", "kws": ["years", "for"], "def": 1, "tr": ""}, {"unit": "r", "kws": ["return", "cost of capital", "rate", "opportunity cost", "market is"], "def": "", "tr": ""}]}, "Capital budgeting: NPV, IRR, payback (cash-flow table)": {"lec": "Lectures 9–11", "topic": [["payback", 5], ["cash flows of", 2], ["npv", 2], ["irr", 2]], "inputs": [{"unit": "r", "kws": ["at", "rate", "cost of capital"], "def": "", "tr": ""}]}, "Capital budgeting: both IRRs from C0, C1, C2": {"lec": "Lectures 9–11", "topic": [["irrs", 6], ["both irr", 6], ["c2", 3]], "inputs": [{"unit": "a", "kws": ["c0"], "def": "", "tr": ""}, {"unit": "a", "kws": ["c1"], "def": "", "tr": ""}, {"unit": "a", "kws": ["c2"], "def": "", "tr": ""}]}, "Capital budgeting: one-year free cash flow": {"lec": "Lectures 9–11", "topic": [["free cash flow", 4], ["depreciat", 3], ["revenue", 2], ["assembly line", 3], ["cash flow", 1], ["ebit", 3]], "inputs": [{"unit": "a", "kws": ["revenue", "sales", "ebitda"], "def": "", "tr": ""}, {"unit": "a", "kws": ["cost"], "def": "", "tr": ""}, {"unit": "a", "kws": ["depreciat"], "def": "", "tr": ""}, {"unit": "r", "kws": ["tax"], "def": "", "tr": ""}, {"unit": "a", "kws": ["capital expenditure", "capex"], "def": 0, "tr": ""}, {"unit": "a", "kws": ["working capital"], "def": 0, "tr": ""}]}, "Capital budgeting: change in net working capital": {"lec": "Lectures 9–11", "topic": [["working capital", 4], ["inventor", 3], ["receivable", 3], ["payable", 3]], "inputs": [{"unit": "a", "kws": ["inventor"], "def": "", "tr": ""}, {"unit": "a", "kws": ["receivable"], "def": "", "tr": ""}, {"unit": "a", "kws": ["payable"], "def": "", "tr": ""}]}, "Risk: scenario statistics (scenario table)": {"lec": "Lecture 14", "topic": [["probabilit", 4], ["recession", 3], ["boom", 3], ["scenario", 3], ["states", 1]], "inputs": []}, "Risk: two-asset portfolio": {"lec": "Lecture 14", "topic": [["portfolio", 2], ["correlation", 2], ["% in", 2], ["expected return and risk", 4], ["put", 1]], "inputs": [{"unit": "r", "kws": ["put", "weight", "invest"], "def": "", "tr": ""}, {"unit": "r", "kws": ["expected return", "stocks", "bonds", "return of"], "def": "", "tr": ""}, {"unit": "r", "kws": ["expected return", "stocks", "bonds", "return of"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ", "deviation", "volatility"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ", "deviation", "volatility"], "def": "", "tr": ""}, {"unit": "x", "kws": ["correlation"], "def": "", "tr": ""}]}, "Risk: implied correlation from portfolio risk": {"lec": "Lecture 14", "topic": [["what is the correlation", 6], ["correlation between", 3], ["implied correlation", 6]], "inputs": [{"unit": "r", "kws": ["is", "weight"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ", "standard"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ", "standard"], "def": "", "tr": ""}, {"unit": "r", "kws": ["its σ", "portfolio"], "def": "", "tr": ""}]}, "Risk: diversification with N stocks": {"lec": "Lecture 14", "topic": [["equally weighted", 4], ["number of stocks", 4], ["average correlation", 4], ["large portfolio", 3]], "inputs": [{"unit": "r", "kws": ["σ", "standard", "volatility"], "def": "", "tr": ""}, {"unit": "x", "kws": ["correlation"], "def": "", "tr": ""}, {"unit": "n", "kws": ["stocks", "of"], "def": "", "tr": ""}]}, "Portfolio: optimal risky (tangency) portfolio, 2 assets": {"lec": "Lectures 15–16", "topic": [["optimal risky", 6], ["tangency", 6], ["risk aversion", 2]], "inputs": [{"unit": "r", "kws": ["stocks:", "two", "first"], "def": "", "tr": ""}, {"unit": "r", "kws": ["and", "second"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ"], "def": "", "tr": ""}, {"unit": "x", "kws": ["correlation"], "def": "", "tr": ""}, {"unit": "r", "kws": ["risk-free", "rate is"], "def": "", "tr": ""}, {"unit": "x", "kws": ["a =", "aversion"], "def": "", "tr": ""}]}, "Portfolio: capital allocation line": {"lec": "Lectures 15–16", "topic": [["risk-free", 2], ["t-bill", 2], ["reach", 3], ["target", 2], ["allocation", 3], ["borrow", 2]], "inputs": [{"unit": "r", "kws": ["offer", "expected", "return"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ", "standard", "volatility"], "def": "", "tr": ""}, {"unit": "r", "kws": ["risk-free", "t-bill", "rate is"], "def": "", "tr": ""}, {"unit": "r", "kws": ["reach", "target"], "def": "", "tr": ""}]}, "Portfolio: utility score": {"lec": "Lectures 15–16", "topic": [["utility", 6], ["risk aversion", 2]], "inputs": [{"unit": "r", "kws": ["expected"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ", "standard"], "def": "", "tr": ""}, {"unit": "x", "kws": ["a =", "aversion"], "def": "", "tr": ""}]}, "CAPM: required return and alpha": {"lec": "Lecture 17", "topic": [["beta", 3], ["capm", 4], ["market return", 2], ["market returns", 2], ["accepted", 2], ["market risk premium", 3], ["required return", 1]], "inputs": [{"unit": "r", "kws": ["risk-free rate is", "rate is", "t-bill", "risk-free"], "def": "", "tr": ""}, {"unit": "r", "kws": ["market"], "def": "", "tr": ""}, {"unit": "x", "kws": ["beta"], "def": "", "tr": ""}, {"unit": "r", "kws": ["expected return", "expected", "forecast"], "def": "", "tr": ""}]}, "CAPM: beta from correlation and volatility": {"lec": "Lecture 17", "topic": [["correlation with the market", 6], ["what is its beta", 5], ["volatility", 1]], "inputs": [{"unit": "x", "kws": ["correlation"], "def": "", "tr": ""}, {"unit": "r", "kws": ["has", "volatility", "stock"], "def": "", "tr": ""}, {"unit": "r", "kws": ["whose", "market"], "def": "", "tr": ""}]}, "Cost of capital: unlever and relever beta": {"lec": "Lecture 18", "topic": [["unlever", 4], ["asset beta", 4], ["relever", 4], ["d/e", 2], ["equity beta", 2]], "inputs": [{"unit": "x", "kws": ["equity beta"], "def": "", "tr": ""}, {"unit": "x", "kws": ["d/e"], "def": "", "tr": ""}, {"unit": "r", "kws": ["tax"], "def": "", "tr": ""}, {"unit": "x", "kws": ["at d/e", "target"], "def": "", "tr": ""}, {"unit": "r", "kws": ["target tax"], "def": "U3", "tr": ""}]}, "Cost of capital: WACC": {"lec": "Lecture 18", "topic": [["wacc", 6], ["weighted average cost", 6], ["cost of equity", 2], ["cost of debt", 2]], "inputs": [{"unit": "a", "kws": ["equity"], "def": "", "tr": ""}, {"unit": "a", "kws": ["debt"], "def": "", "tr": ""}, {"unit": "r", "kws": ["cost of equity"], "def": "", "tr": ""}, {"unit": "r", "kws": ["cost of debt"], "def": "", "tr": ""}, {"unit": "r", "kws": ["tax"], "def": "", "tr": ""}]}, "Cost of capital: promised vs expected yield": {"lec": "Lecture 18", "topic": [["default", 4], ["promised", 4], ["recovery", 3]], "inputs": [{"unit": "a", "kws": ["sells", "price"], "def": "", "tr": ""}, {"unit": "r", "kws": ["bond", "coupon"], "def": "", "tr": ""}, {"unit": "n", "kws": ["year"], "def": "", "tr": ""}, {"unit": "r", "kws": ["chance", "default", "probability"], "def": "", "tr": ""}, {"unit": "a", "kws": ["face"], "def": 1000, "tr": ""}]}, "Capital structure: M&M cost of equity and beta": {"lec": "Lectures 20–21", "topic": [["m&m", 5], ["modigliani", 5], ["assets return", 3], ["return on assets", 3], ["d/e", 1]], "inputs": [{"unit": "r", "kws": ["assets"], "def": "", "tr": ""}, {"unit": "r", "kws": ["debt"], "def": "", "tr": ""}, {"unit": "x", "kws": ["d/e"], "def": "", "tr": ""}, {"unit": "x", "kws": ["asset beta"], "def": 1, "tr": ""}, {"unit": "x", "kws": ["debt beta"], "def": 0, "tr": ""}]}, "Capital structure: perpetual debt tax shield (recap)": {"lec": "Lectures 21–22", "topic": [["tax shield", 3], ["perpetual debt", 4], ["buy back", 3], ["repurchase", 3], ["recap", 4], ["unlevered", 2]], "inputs": [{"unit": "a", "kws": ["worth", "unlevered", "value"], "def": "", "tr": ""}, {"unit": "a", "kws": ["debt", "issues"], "def": "", "tr": ""}, {"unit": "r", "kws": ["tax"], "def": "", "tr": ""}, {"unit": "n", "kws": ["shares"], "def": "", "tr": ""}]}, "Capital structure: APV with growth": {"lec": "Lectures 21–22", "topic": [["apv", 6], ["adjusted present value", 6], ["fcf", 3], ["interest", 3], ["adds debt", 5], ["tax shield", 2]], "inputs": [{"unit": "a", "kws": ["fcf", "cash flow"], "def": "", "tr": ""}, {"unit": "r", "kws": ["cost of capital", "return on assets"], "def": "", "tr": ""}, {"unit": "r", "kws": ["grow"], "def": "", "tr": ""}, {"unit": "a", "kws": ["interest"], "def": "", "tr": ""}, {"unit": "r", "kws": ["tax"], "def": "", "tr": ""}]}, "Market efficiency: Jensen’s alpha and Sharpe ratio": {"lec": "Lecture 19", "topic": [["fund", 3], ["alpha", 3], ["sharpe", 3], ["beat the market", 4], ["manager", 2]], "inputs": [{"unit": "r", "kws": ["returned", "return"], "def": "", "tr": ""}, {"unit": "x", "kws": ["beta"], "def": "", "tr": ""}, {"unit": "r", "kws": ["σ", "volatility"], "def": "", "tr": ""}, {"unit": "r", "kws": ["t-bill", "risk-free"], "def": "", "tr": ""}, {"unit": "r", "kws": ["market"], "def": "", "tr": ""}]}, "Arbitrage: convertible bond": {"lec": "Lecture 19", "topic": [["convert", 6], ["conversion", 6]], "inputs": [{"unit": "a", "kws": ["bond"], "def": "", "tr": ""}, {"unit": "n", "kws": ["into", "shares"], "def": "", "tr": ""}, {"unit": "a", "kws": ["trades", "stock"], "def": "", "tr": ""}]}, "Options: Black–Scholes": {"lec": "Final review", "topic": [["black", 3], ["scholes", 4], ["call price", 3], ["delta", 4], ["strike", 1], ["volatility", 1]], "inputs": [{"unit": "a", "kws": ["stock is", "stock"], "def": "", "tr": ""}, {"unit": "a", "kws": ["strike"], "def": "", "tr": ""}, {"unit": "r", "kws": ["risk-free"], "def": "", "tr": ""}, {"unit": "x", "kws": ["week", "maturity", "month"], "def": "", "tr": "T"}, {"unit": "r", "kws": ["volatility"], "def": "", "tr": ""}]}, "Options: payoff and profit at expiry": {"lec": "Final review", "topic": [["straddle", 6], ["payoff", 3], ["premium", 2], ["expir", 2], ["ends at", 3]], "inputs": [{"unit": "a", "kws": ["ends at", "expir", "stock"], "def": "", "tr": ""}, {"unit": "a", "kws": ["strike"], "def": "", "tr": ""}, {"unit": "a", "kws": ["call"], "def": "", "tr": ""}, {"unit": "a", "kws": ["put"], "def": "", "tr": ""}]}};
+const WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10};
+const MIDTERM = [{"n": 1, "q": "Ms. Lindqvist has $90 in income this year and will have zero income next year. The expected return from investing in the stock market is 9 percent a year. Ms. Lindqvist also has an investment opportunity—having the same risk as the market—in which she can invest $50 this year and receive $75 next year. Suppose Ms. Lindqvist consumes $40 this year and invests in the project. What is the NPV of the investment opportunity? a) $25.00 b) $0 c) $18.81 d) none of the options"}, {"n": 2, "q": "After retirement, you expect to live for 22 years. You would like to have $95,000 in income each year. How much should you have saved in your retirement account to receive this income if the annual interest rate is 6.5 percent per year? (Assume that the payments start one year after your retirement.) a) $1,461,538.46 b) $1,167,073.42 c) $1,095,843.58 d) $522,943.68"}, {"n": 3, "q": "An investment at 8.75 percent APR compounded monthly is equal to an effective annual rate of: a) 9.11 percent b) 9.14 percent c) 9.04 percent d) 8.75 percent"}, {"n": 4, "q": "Daniel Cho has taken a 30-year, $450,000 mortgage on his house at an interest rate of 5.5 percent per year. What is the remaining balance of the mortgage after the payment of the sixth annual installment? a) $415,327.89 b) $412,725.45 c) $360,000.00 d) $407,208.50"}, {"n": 5, "q": "A four-year bond has a 9 percent coupon rate and a face value of $1,000. If the current price of the bond is $1,067.74, calculate the yield to maturity of the bond (assuming annual interest payments). a) 9 percent b) 8 percent c) 6 percent d) 7 percent"}, {"n": 6, "q": "A three-year bond has a 9.0 percent coupon rate and a $1,000 face value. If the yield to maturity on the bond is 6 percent, calculate the price of the bond assuming that the bond makes semiannual coupon payments. a) $1,081.26 b) $1,000.00 c) $1,042.43 d) $926.24"}, {"n": 7, "q": "The one-year spot interest rate is r1 = 4.5%, and the two-year rate is r2 = 5.5%. If the expectations theory is correct, what is the expected one-year interest rate in one year’s time? a) 0.96% b) 5.50% c) 5.00% d) 6.51%"}, {"n": 8, "q": "Ridge Company just paid a dividend of $2.40 per share out of earnings of $6.00 per share. If the book value per share is $40.00, what is the expected growth rate in dividends (g)? a) 6.00 percent b) 9.00 percent c) 15.00 percent d) 3.60 percent"}, {"n": 9, "q": "Winter Company expects to pay a dividend of $3.60 per share—one year from now—out of earnings of $7.20 per share. If the required rate of return on the stock is 12 percent and its dividends are growing at a constant rate of 8 percent per year, calculate the present value of growth opportunities for the stock (PVGO). a) $90.00 b) −$30.00 c) $30.00 d) $60.00"}, {"n": 10, "q": "The BrightPath Company just paid a dividend of $2.50 per share. Analysts expect its dividend to grow at 15 percent per year for the next three years and then 3 percent per year thereafter. If the required rate of return on the stock is 11 percent, what is the current value of the stock? a) $43.85 b) $48.95 c) $32.19 d) $40.30"}, {"n": 11, "q": "Rhythm Company is considering investing in a new project. The project will need an initial investment of $4,200,000 and will generate $1,850,000 (after-tax) cash flows for three years. Calculate the NPV for the project if the cost of capital is 13 percent. a) −$334,396 b) −$353,572 c) $168,132 d) $1,350,000"}, {"n": 13, "q": "Project Y has the following cash flows: C0 = −1,000, C1 = 6,100, and C2 = −5,500. Calculate the IRRs for the project. a) 10 percent and 500 percent b) 25 percent and 300 percent c) 10 percent and 400 percent d) No IRRs exist for this project."}, {"n": 14, "q": "For Project A in year 2, inventories increase by $31,000, accounts receivable increase by $7,000, and accounts payable increase by $15,000. Calculate the change in net working capital for year 2. a) Increases by $53,000 b) Increases by $23,000 c) Decreases by $23,000 d) Increases by $9,000"}, {"n": 16, "q": "A 4%, five-year bond yields 6%. Assume annual coupon payments and a face value of $1,000. (a) If this yield to maturity remains unchanged, what will the bond’s price be one year later? (b) What is the total return to an investor who held the bond over this year?"}, {"n": 18, "q": "A factory costs $900,000. You estimate that it will produce an inflow after operating costs of $160,000 a year for 10 years. If the opportunity cost of capital is 11%, what is the net present value of the factory?"}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLS = 'ABCDEFGHIJKL'.split('');
+let deep = null, parts = [], cur = 0, selRef = 'B4', lastDeepQ = '', deepTimer = 0, quickTimer = 0, reqId = 0;
+const DEF_CF = [-20,-20,30,30,0,0,0,0,0,0,0];
+const DEF_SC = [{n:'Recession',p:.1,x:0,y:-.1},{n:'Normal',p:.5,x:.1,y:.1},{n:'Boom',p:.4,x:.2,y:.3},{n:'Scenario 4',p:0,x:0,y:0},{n:'Scenario 5',p:0,x:0,y:0}];
+const fmtIn = v => (typeof v==='number' && isFinite(v)) ? String(+v.toPrecision(10)) : '';
+
+// a part = one sheet: what was found + user corrections
+function blankPart(tid, label){ const ty = TYPES[tid-1]; return {label: label||'Question Reader', tid, override: 0, second: null, confident: true, found: ty.inputs.map(()=>null), where: ty.inputs.map(()=>''), corr: ty.inputs.map(()=>null), cf: DEF_CF.slice(), sc: DEF_SC.map(s=>({...s})), pref: 1, asked:'', choices:[], numbers:[], notes:'', direct:''}; }
+function lecture(name){ return (SPEC[name] && SPEC[name].lec) || ''; }
+function defaultsFor(P){ // standard defaults when nothing found
+  const ty = TYPES[P.tid-1]; const sp = SPEC[ty.name]; const q = ' '+$('q').value.toLowerCase()+' ';
+  const semi = /semiannual|semi-annual|twice a year/.test(q);
+  return sp.inputs.map((inp,i)=>{ const d = inp.def;
+    if(d==='M') return /month/.test(q)?12:(/quarter/.test(q)?4:(semi?2:(/daily/.test(q)?365:1)));
+    if(d==='S') return semi?2:1;
+    if(d==='U3'||d==='U4') return null;
+    return (d!=='' && d!==null && d!==undefined) ? Number(d) : null; });
+}
+function usedValues(P){
+  const d = defaultsFor(P), sp = SPEC[TYPES[P.tid-1].name], u = [];
+  P.found.forEach((f,i)=>{ let v = (P.corr[i]!==null && P.corr[i]!==undefined && !isNaN(P.corr[i])) ? P.corr[i] : (f!==null && f!==undefined && !isNaN(f) ? f : d[i]);
+    if((v===null||v===undefined) && sp.inputs[i].def==='U3') v = u[2]; if((v===null||v===undefined) && sp.inputs[i].def==='U4') v = u[3];
+    u.push(v===undefined ? null : v); });
+  return u;
+}
+function partFromReader(q){
+  const r = readQuestion(q, TYPES, SPEC, WORDS);
+  const P = blankPart(r.tid);
+  const ty = TYPES[r.tid-1], sp = SPEC[ty.name];
+  P.second = r.second; P.confident = r.confident; P.asked = r.asked; P.pref = r.pref; P.choices = r.choices; P.numbers = r.numbers;
+  P.found = r.inputs.map((v,i)=> (r.sources[i] && !/^not found|^assumed/.test(r.sources[i])) ? v : null);
+  P.where = r.sources.map(s => /^not found|^assumed/.test(s) ? '' : s);
+  return P;
+}
+function xl(o, vals){ if(/W|D1/.test(o.xl.replace(/X\d/g,''))) return ''; let f=o.xl; for(let i=7;i>=1;i--) f=f.split('X'+i).join(vals[i-1]); return '='+f; }
+
+// ---------- render ----------
+function headRows(){
+  const r1 = `<tr><td class="rn" data-r="1">1</td><td class="c t1" colspan="12" data-ref="A1" data-f="Question Reader: paste a finance question, get the topic, the values and the answer">Question Reader: paste a finance question, get the topic, the values and the answer</td></tr>`;
+  const r2 = `<tr><td class="rn" data-r="2">2</td><td class="c it" colspan="12" data-ref="A2" data-f="Paste any question: the topic, the values and the answer appear below. Check the values it found, fix any in “Your correction”, or pick the topic yourself.">Paste any question: the topic, the values and the answer appear below. Check the values it found, fix any in “Your correction”, or pick the topic yourself.</td></tr>`;
+  const r3 = `<tr><td class="rn" data-r="3">3</td>${COLS.map(c=>`<td class="c" data-ref="${c}3"></td>`).join('')}</tr>`;
+  let rows = '';
+  for(let r=4;r<=9;r++){
+    rows += `<tr style="height:24px"><td class="rn" data-r="${r}">${r}</td>`;
+    if(r===4) rows += `<td class="c b top-a" data-ref="A4" data-f="1. Insert values" style="font-size:14px">1. Insert values</td><td class="qbox" rowspan="3" colspan="3" data-ref="B4"><textarea id="q" aria-label="Insert values" placeholder="Paste or type any finance question here (Lectures 1–22). Include the answer choices if it is multiple choice."></textarea></td>`;
+    else if(r===5) rows += `<td class="c it top-a wr" rowspan="2" data-ref="A5" data-f="Include the answer choices if it is multiple choice.">Include the answer choices if it is multiple choice.</td>`;
+    else if(r===6) rows += '';
+    else rows += `<td class="c" data-ref="A${r}"></td>`;
+    rows += (r<=6 ? ['E','F','G','H'] : ['B','C','D','E','F','G','H']).map(c=>`<td class="c" data-ref="${c}${r}"></td>`).join('');
+    rows += ['I','J','K','L'].map(c=>`<td class="c" data-ref="${c}${r}"></td>`).join('') + '</tr>';
+  }
+  const r10 = `<tr><td class="rn" data-r="10">10</td>${COLS.map(c=>`<td class="c" data-ref="${c}10"></td>`).join('')}</tr>`;
+  $('head').innerHTML = r1 + r2 + r3 + rows + r10;
+}
+function render(){
+  const P = parts[cur]; const ty = TYPES[P.tid-1]; const sp = SPEC[ty.name];
+  const u = usedValues(P);
+  const out = compute(ty, u.map(v => v===null ? NaN : Number(v)), P.cf.map(Number), P.sc.map(s=>({p:+s.p,x:+s.x,y:+s.y})));
+  let r = 10, h = '';
+  const td = (col, html, f, cls='', span=1) => `<td class="c ${cls}" data-ref="${col}${r}" data-f="${esc(f)}"${span>1?` colspan="${span}"`:''}>${html}</td>`;
+  const fill = (from) => COLS.slice(COLS.indexOf(from)).map(c=>td(c,'','')).join('');
+  const tr = (inner, cls='') => { h += `<tr class="${cls}"><td class="rn" data-r="${r}">${r}</td>${inner}</tr>`; };
+  const navy = (labels) => { r++; tr(labels.map((l,k)=>td(COLS[k], esc(l), l)).join('') + fill(COLS[labels.length]), 'navy'); };
+  const detected = !$('q').value.trim() ? '' : (P.confident ? TYPES[(P.detected||P.tid)-1].name : 'Not sure: pick a topic below');
+  navy(['2. What the reader found','','','','','','','']);
+  r++; tr(td('A','Topic detected','Topic detected','b') + td('B',esc(detected),detected,'dn',4) + fill('F'));
+  r++; tr(td('A','Second guess','Second guess','b') + td('B',esc(P.second?TYPES[P.second-1].name:''),P.second?TYPES[P.second-1].name:'','',4) + fill('F'));
+  r++; tr(td('A','Use a different topic (optional)','Use a different topic (optional)','b') + `<td class="corr" data-ref="B${r}" colspan="2"><select id="override" aria-label="Use a different topic"><option value="0">(use the detected topic)</option>${TYPES.map(t=>`<option value="${t.id}"${P.override===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select></td>` + fill('D'));
+  r++; tr(td('A','Topic used','Topic used','b') + td('B',esc(ty.name),ty.name,'b',4) + fill('F'));
+  r++; tr(td('A','Lecture','Lecture','b') + td('B',esc(lecture(ty.name)),lecture(ty.name)) + fill('C'));
+  r++; tr(td('A','Formula','Formula','b') + td('B',esc(ty.how),ty.how,'',4) + fill('F'));
+  r++; tr(td('A','What is asked','What is asked','b top-a') + td('B',esc(P.asked||'(no question words found)'),P.asked,'wr',7) + fill('I'));
+  r++; tr(fill('A'));
+  navy(['3. Values','Found in question','Where it was found','Your correction','Value used','','','']);
+  const vref = [];
+  ty.inputs.forEach((inp,i)=>{ r++; vref[i] = 'E'+r;
+    const found = (P.found[i]===null||P.found[i]===undefined||isNaN(P.found[i])) ? 'not found' : fmtIn(P.found[i]);
+    const usedTxt = (u[i]===null||u[i]===undefined||isNaN(u[i])) ? 'missing' : fmtIn(u[i]);
+    tr(td('A',esc(inp.label),inp.label,'b') + td('B',esc(found),found,found==='not found'?'':'r') + td('C',esc(P.where[i]||''),P.where[i]||'','grey')
+      + `<td class="corr" data-ref="D${r}"><input data-i="${i}" inputmode="decimal" value="${esc(fmtIn(P.corr[i]))}" aria-label="Correction for ${esc(inp.label)}"></td>`
+      + td('E',esc(usedTxt),`=IF(D${r}<>"",D${r},IF(ISNUMBER(B${r}),B${r},"default"))`,'b r') + fill('F')); });
+  if(ty.special==='cf'){ r++; tr(td('A','Cash flows (years 0–10) →','Cash flows','b') + td('B','Year','Year','r') + td('C','','') + td('D','Cash flow','Cash flow','b r') + fill('E'), 'lband');
+    P.cf.forEach((c,t)=>{ r++; tr(td('A','','') + td('B',String(t),String(t),'r') + td('C','','') + `<td class="corr" data-ref="D${r}"><input data-cf="${t}" value="${esc(fmtIn(c))}" aria-label="Cash flow year ${t}"></td>` + fill('E')); }); }
+  if(ty.special==='scen'){ r++; tr(td('A','Scenarios →','Scenarios','b') + td('B','Probability','Probability','r') + td('C','','') + td('D','Return X','Return X','b r') + td('E','Return Y','Return Y','b r') + fill('F'), 'lband');
+    P.sc.forEach((s,k)=>{ r++; tr(td('A',esc(s.n),s.n) + `<td class="corr" data-ref="B${r}"><input data-sc="${k}" data-f="p" value="${esc(fmtIn(s.p))}" aria-label="${esc(s.n)} probability"></td>` + td('C','','') + `<td class="corr" data-ref="D${r}"><input data-sc="${k}" data-f="x" value="${esc(fmtIn(s.x))}" aria-label="${esc(s.n)} return X"></td><td class="corr" data-ref="E${r}"><input data-sc="${k}" data-f="y" value="${esc(fmtIn(s.y))}" aria-label="${esc(s.n)} return Y"></td>` + fill('F')); }); }
+  r++; tr(td('A','“Value used” = your correction, else the value found, else a standard default (face $1,000, annual payments…). Rates show as decimals.','note','it',8) + fill('I'));
+  navy(['4. Answer','Answer','Raw number','Formula','','','','']);
+  const aref = [];
+  ty.outputs.forEach((o,j)=>{ r++; aref[j] = 'B'+r;
+    const raw = typeof out[j]==='number' && isFinite(out[j]) ? String(+out[j].toPrecision(12)) : String(out[j]);
+    const fv = ty.special ? '' : xl(o, u.map(v=>fmtIn(v)||'0'));
+    const fr = ty.special ? '' : xl(o, vref);
+    tr(td('A',esc(o.label),o.label,'b') + td('B',esc(fmtVal(out[j],o.fmt)),fr||raw,'ans') + td('C',esc(raw),raw,'grey') + td('D',`<code class="f">${esc(fv)}</code>`,fv,'',5) + fill('I')); });
+  r++; tr(fill('A'));
+  let j = Math.min(Math.max(P.pref,1), ty.outputs.length) - 1;
+  const pk0 = (P.choices && P.choices.length) ? pickChoice(P.choices, out, j) : null;
+  if(pk0 && pk0.out !== j) j = pk0.out;
+  r++; const ansRef = 'B'+r; tr(td('A','Answer to what is asked','Answer to what is asked','b') + td('B',esc(ty.outputs[j].label+': '+fmtVal(out[j],ty.outputs[j].fmt)),'='+aref[j],'ansl',4) + fill('F'));
+  let chTxt = '(no answer choices found)', chLet = '', readTxt = '';
+  if(P.choices && P.choices.length){ const pk = pickChoice(P.choices, out, j); chLet = pk ? pk.letter : ''; chTxt = pk ? pk.letter : 'none within 2% of the computed answer';
+    readTxt = 'Choices read: ' + P.choices.map(c=>`${c.letter}) ${c.value===null?c.text:+Number(c.value).toPrecision(8)}`).join('  '); }
+  r++; tr(td('A','Closest answer choice','Closest answer choice','b') + td('B',esc(chTxt),chTxt,'ans') + td('C',esc(readTxt),readTxt,'grey',3) + fill('F'));
+  if(P.notes){ r++; tr(td('A','Note','Note','b') + td('B',esc(P.notes),P.notes,'grey wr',7) + fill('I')); }
+  if(P.direct){ r++; tr(td('A','Worked answer','Worked answer','b top-a') + td('B',esc(P.direct),P.direct,'wr',7) + fill('I')); }
+  r++; tr(fill('A'));
+  r++; tr(td('A','All numbers found (answer choices excluded)','All numbers found','b') + td('B','Value','Value','b') + td('C','Words around it','Words around it','b') + fill('D'), 'lband');
+  (P.numbers||[]).slice(0,15).forEach((n,k)=>{ r++; tr(td('A','Number '+(k+1),'Number '+(k+1),'grey') + td('B',esc(fmtIn(n.v)),fmtIn(n.v),'grey r') + td('C',esc(n.ctx),n.ctx,'grey',3) + fill('F')); });
+  for(let k=0;k<20;k++){ r++; tr(fill('A')); }
+  $('grid').innerHTML = h;
+  if(view.kind==='qr') renderTabs();
+  const keep = selRef && document.querySelector(`#g [data-ref="${selRef}"]`);
+  select(keep || document.querySelector(`#g [data-ref="${ansRef}"]`));
+}
+function select(cell){
+  if(!cell) return;
+  const T = cell.closest('table'); const tid = '#' + T.id;
+  document.querySelectorAll(tid+' .sel,'+tid+' .on').forEach(x=>x.classList.remove('sel','on'));
+  cell.classList.add('sel'); const ref = cell.dataset.ref; if(T.id==='g') selRef = ref; else wsel = ref;
+  const col = ref.replace(/\d+/g,''), row = ref.replace(/\D+/g,'');
+  T.querySelector(`th[data-c="${col}"]`)?.classList.add('on');
+  T.querySelector(`td.rn[data-r="${row}"]`)?.classList.add('on');
+  $('namebox').textContent = ref;
+  if(T.id==='w'){ const sh = curSheet(); const a = XL.parseA1(ref); const cl = sh && sh.cells.get(a.r*20000+a.c);
+    $('fval').textContent = cl ? (cl.f ? '='+cl.f : (cl.master!==undefined ? '{array formula}' : (cl.v===null?'':(typeof cl.v==='object'&&cl.v.err?cl.v.err:String(cl.v))))) : '';
+    const t2 = cell.textContent.trim(); $('stats').textContent = (t2 && /^-?\$?\(?[\d,.]+\)?(%|x)?$/.test(t2)) ? `Sum: ${t2}` : ''; return; }
+  const inp = cell.querySelector('input,select,textarea');
+  $('fval').textContent = cell.dataset.f !== undefined ? cell.dataset.f : (inp ? (inp.tagName==='SELECT' ? inp.options[inp.selectedIndex].text : inp.value.replace(/\s+/g,' ')) : cell.textContent);
+  const t = cell.textContent.trim(); const n = parseFloat(t.replace(/[$,%x]|years/g,''));
+  $('stats').textContent = (!inp && t && /^-?\$?[\d,.]+(%|x| years)?$/.test(t) && !isNaN(n)) ? `Sum: ${t}` : '';
+}
+
+// ---------- events ----------
+$('g').addEventListener('mousedown', e=>{ const c=e.target.closest('td[data-ref]'); if(c) select(c); });
+$('g').addEventListener('focusin', e=>{ const c=e.target.closest('td[data-ref]'); if(c) select(c); });
+// ================= uploaded workbooks =================
+let WB = null, ENG = null, view = {kind:'qr'}, wsel = null;
+const curSheet = () => view.kind==='wb' && WB ? WB.sheets[view.si] : null;
+function renderTabs(){
+  const qt = parts.map((p,k)=>`<button role="tab" aria-selected="${view.kind==='qr'&&k===cur}" data-tab="${k}">${esc(p.label)}</button>`).join('');
+  const wt = WB ? WB.sheets.map((s,i)=> s.hidden ? '' : `<button role="tab" aria-selected="${view.kind==='wb'&&view.si===i}" data-ws="${i}">${esc(s.name===parts[0].label?s.name+' (workbook)':s.name)}</button>`).join('') : '';
+  $('tabs').innerHTML = qt + wt;
+}
+function showView(){
+  $('g').hidden = view.kind!=='qr'; $('w').hidden = view.kind!=='wb';
+  if(view.kind==='qr'){ render(); } else { renderWB(); }
+  renderTabs(); $('wrap').scrollTop = 0; $('wrap').scrollLeft = 0;
+}
+const pxW = w => w===0 ? 0 : Math.round((w||8.43)*7+5);
+function renderWB(){
+  const sh = curSheet(); if(!sh) return;
+  const st = WB.styles, maxC = Math.min(Math.max(sh.maxC+2, 13), 60), maxR = Math.min(sh.maxR+25, 3000);
+  const anchor = new Map(), covered = new Set();
+  sh.merges.forEach(m=>{ anchor.set(m.r1*20000+m.c1, m); for(let r=m.r1;r<=m.r2;r++) for(let c=m.c1;c<=m.c2;c++) if(r!==m.r1||c!==m.c1) covered.add(r*20000+c); });
+  let h = '<colgroup><col style="width:46px">';
+  for(let c=1;c<=maxC;c++){ const w = pxW(sh.cols[c]); h += `<col style="width:${w}px${w===0?';visibility:collapse':''}">`; }
+  h += '</colgroup><thead><tr><th class="c0"></th>' + Array.from({length:maxC},(_,k)=>`<th data-c="${XL.colName(k+1)}">${XL.colName(k+1)}</th>`).join('') + '</tr></thead><tbody>';
+  for(let r=1;r<=maxR;r++){
+    const ht = sh.rows[r] ? Math.round(sh.rows[r]*4/3) : 21;
+    h += `<tr style="height:${ht}px"><td class="rn" data-r="${r}">${r}</td>`;
+    for(let c=1;c<=maxC;c++){
+      const k = r*20000+c; if(covered.has(k)) continue;
+      const ref = XL.colName(c)+r, cell = sh.cells.get(k);
+      const m = anchor.get(k); const span = m ? ` colspan="${m.c2-m.c1+1}" rowspan="${m.r2-m.r1+1}"` : '';
+      if(!cell && !sh.lists[k]){ h += `<td class="c" data-ref="${ref}"${span}></td>`; continue; }
+      const xf = st.xfs[cell?cell.s:0] || {}, font = st.fonts[xf.font] || {}, fill = st.fills[xf.fill];
+      let v = cell ? ENG.value(sh,r,c) : null; let txt;
+      if(v===null||v===undefined) txt=''; else if(typeof v==='object' && v.err) txt=v.err; else if(typeof v==='number') txt=XL.fmtNumber(v, xf.nf); else if(typeof v==='boolean') txt=v?'TRUE':'FALSE'; else txt=String(v);
+      const al = xf.h && xf.h!=='general' ? xf.h : (typeof v==='number'?'right':(typeof v==='boolean'||(v&&v.err)?'center':'left'));
+      let css = `text-align:${al};`; if(fill) css += `background:${fill};`; if(font.color) css += `color:${font.color};`; if(font.b) css += 'font-weight:700;'; if(font.i) css += 'font-style:italic;'; if(font.u) css += 'text-decoration:underline;'; if(font.sz && font.sz!==10 && font.sz!==11) css += `font-size:${Math.min(font.sz*4/3,26).toFixed(1)}px;`;
+      if(xf.wrap) css += 'white-space:normal;'; if(xf.v==='top') css += 'vertical-align:top;'; else if(xf.v==='center') css += 'vertical-align:middle;';
+      const link = sh.links[ref];
+      if(sh.lists[k]){ const opts = ENG.listOptions(sh, sh.lists[k]); h += `<td class="c" data-ref="${ref}"${span} style="${css};padding:0"><select data-list="${k}" aria-label="${esc(ref)}">${(opts.includes(txt)?[]:[txt]).concat(opts).map(o=>`<option${o===txt?' selected':''}>${esc(o)}</option>`).join('')}</select></td>`; continue; }
+      const nx = sh.cells.get(k+1); const spill = typeof v==='string' && !xf.wrap && al==='left' && !m && (!nx || nx.v===null || nx.v==='') && !sh.lists[k+1];
+      h += `<td class="c${link?' lnk':''}${spill?' ov':''}" data-ref="${ref}"${link?` data-link="${esc(link)}"`:''}${span} style="${css}">${esc(txt)}</td>`;
+    }
+    h += '</tr>';
+  }
+  $('w').innerHTML = h + '</tbody>';
+  $('w').classList.toggle('nogrid', !sh.grid);
+  const keep = wsel && $('w').querySelector(`[data-ref="${wsel}"]`);
+  select(keep || $('w').querySelector('[data-ref="A1"]'));
+}
+function wbCommit(td, val){ const sh = curSheet(); const a = XL.parseA1(td.dataset.ref); ENG.setCell(sh, a.r, a.c, val); wsel = td.dataset.ref; renderWB(); setStatus('Recalculated'); }
+function wbEdit(td, initial){
+  if(!td || td.querySelector('select')) return;
+  const sh = curSheet(); const a = XL.parseA1(td.dataset.ref); const cl = sh.cells.get(a.r*20000+a.c);
+  const cur0 = initial!==undefined ? initial : (cl ? (cl.f ? '='+cl.f : (cl.v===null?'':(typeof cl.v==='object'?'':String(cl.v)))) : '');
+  td.classList.add('ed'); td.innerHTML = `<input aria-label="Edit ${esc(td.dataset.ref)}" value="${esc(cur0)}">`;
+  const inp = td.querySelector('input'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+  let done = false;
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); done=true; wbCommit(td, inp.value); move(1,0); } else if(e.key==='Escape'){ done=true; renderWB(); } else if(e.key==='Tab'){ e.preventDefault(); done=true; wbCommit(td, inp.value); move(0,1); } });
+  inp.addEventListener('blur', ()=>{ if(!done){ done=true; wbCommit(td, inp.value); } });
+  inp.addEventListener('input', ()=> $('fval').textContent = inp.value);
+}
+function move(dr, dc){ if(!wsel) return; const a = XL.parseA1(wsel); const r = Math.max(1, a.r+dr), c = Math.max(1, a.c+dc); const td = $('w').querySelector(`[data-ref="${XL.colName(c)+r}"]`); if(td){ select(td); td.scrollIntoView({block:'nearest',inline:'nearest'}); } }
+$('w').addEventListener('mousedown', e=>{ const c=e.target.closest('td[data-ref]'); if(c && !c.classList.contains('ed')) select(c); });
+$('w').addEventListener('dblclick', e=>{ const c=e.target.closest('td[data-ref]'); if(c) wbEdit(c); });
+$('w').addEventListener('click', e=>{ const c=e.target.closest('td.lnk'); if(!c) return; const m = /^'?(.+?)'?!/.exec(c.dataset.link); if(!m) return; const name = m[1].replace(/''/g,"'"); const i = WB.sheets.findIndex(s=>s.name===name); if(i>=0){ view={kind:'wb',si:i}; wsel=null; showView(); } else if(name===parts[0].label){ view={kind:'qr'}; showView(); } });
+$('w').addEventListener('change', e=>{ const s = e.target.closest('select[data-list]'); if(s) wbCommit(s.closest('td'), s.value); });
+document.addEventListener('keydown', e=>{
+  if(view.kind!=='wb' || !wsel) return; if(e.target.tagName==='INPUT' || e.target.tagName==='SELECT' || e.target.tagName==='TEXTAREA') return;
+  const td = $('w').querySelector(`[data-ref="${wsel}"]`);
+  if(e.key==='ArrowDown'){ e.preventDefault(); move(1,0); } else if(e.key==='ArrowUp'){ e.preventDefault(); move(-1,0); } else if(e.key==='ArrowRight'||e.key==='Tab'){ e.preventDefault(); move(0,1); } else if(e.key==='ArrowLeft'){ e.preventDefault(); move(0,-1); }
+  else if(e.key==='Enter' || e.key==='F2'){ e.preventDefault(); wbEdit(td); }
+  else if(e.key==='Delete' || e.key==='Backspace'){ e.preventDefault(); wbCommit(td, ''); }
+  else if(e.key.length===1 && !e.ctrlKey && !e.metaKey){ e.preventDefault(); wbEdit(td, e.key); }
+});
+// storage (this browser only)
+function idb(){ return new Promise((res,rej)=>{ const r = indexedDB.open('fqs-workbooks',1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function saveWb(name, buf){ try{ const db = await idb(); db.transaction('f','readwrite').objectStore('f').put({name, buf}, 'wb'); }catch(e){} }
+async function getWb(){ try{ const db = await idb(); return await new Promise(res=>{ const q = db.transaction('f').objectStore('f').get('wb'); q.onsuccess = () => res(q.result||null); q.onerror = () => res(null); }); }catch(e){ return null; } }
+async function delWb(){ try{ const db = await idb(); db.transaction('f','readwrite').objectStore('f').delete('wb'); }catch(e){} }
+async function openWorkbook(buf, name, save){
+  setStatus('Opening ' + name + '…');
+  try{ WB = await XL.load(buf); ENG = XL.Engine(WB); WB.fileName = name; if(save) saveWb(name, buf);
+    const first = WB.sheets.findIndex(s=>!s.hidden); view = first>=0 ? {kind:'wb', si:first} : {kind:'qr'}; wsel = null; showView();
+    setStatus(`Opened ${name}: ${WB.sheets.filter(s=>!s.hidden).length} sheets added as tabs`); }
+  catch(e){ WB = null; ENG = null; setStatus('Could not open that file: ' + (e.message||e)); renderTabs(); }
+}
+$('file').addEventListener('change', async e=>{ const f = e.target.files[0]; if(!f) return; const buf = await f.arrayBuffer(); await openWorkbook(buf, f.name, true); e.target.value=''; });
+// menus
+function closeMenus(){ ['dFile','dInsert'].forEach(id=>$(id).hidden=true); ['mFile','mInsert'].forEach(id=>$(id).setAttribute('aria-expanded','false')); }
+[['mFile','dFile'],['mInsert','dInsert']].forEach(([b,d])=> $(b).addEventListener('click', e=>{ e.stopPropagation(); const open = $(d).hidden; closeMenus(); if(open){ $(d).hidden=false; $(b).setAttribute('aria-expanded','true'); } }));
+document.addEventListener('click', e=>{ if(!e.target.closest('.drop')) closeMenus(); });
+$('openWb').addEventListener('click', ()=>{ closeMenus(); $('file').click(); });
+$('closeWb').addEventListener('click', async ()=>{ closeMenus(); WB=null; ENG=null; await delWb(); view={kind:'qr'}; showView(); setStatus('Uploaded workbook removed'); });
+$('insSample').addEventListener('click', ()=>{ closeMenus(); $('sample').focus(); try{ $('sample').showPicker(); }catch(e){} });
+function parseNum(s){ s=String(s).trim().replace(/[$,\s]/g,''); if(s==='') return null; if(s.endsWith('%')) return parseFloat(s)/100; const v=parseFloat(s); return isNaN(v)?null:v; }
+$('grid').addEventListener('change', e=>{
+  const t = e.target, P = parts[cur];
+  if(t.id==='override'){ const id = +t.value; const q = $('q').value;
+    let np = q.trim() ? partFromReader(q) : blankPart(1);
+    const det = np.tid;
+    if(id){ np = Object.assign(blankPart(id, P.label), {asked:np.asked, choices:np.choices, numbers:np.numbers, second:np.second, confident:np.confident}); np.detected = det;
+      // re-map the question's numbers onto the chosen topic
+      if(q.trim()){ const fixed = readQuestionForTopic(q, id); np.found = fixed.found; np.where = fixed.where; np.pref = fixed.pref; } }
+    np.override = id; np.label = P.label; if(!id) np.detected = det; parts[cur] = np; render(); return; }
+  if(t.dataset.i!==undefined) P.corr[+t.dataset.i] = parseNum(t.value);
+  if(t.dataset.cf!==undefined) P.cf[+t.dataset.cf] = parseNum(t.value) || 0;
+  if(t.dataset.sc!==undefined) P.sc[+t.dataset.sc][t.dataset.f] = parseNum(t.value) || 0;
+  render();
+});
+function readQuestionForTopic(q, id){ // force a topic by boosting its keywords
+  const name = TYPES[id-1].name; const sp2 = Object.assign({}, SPEC); sp2[name] = Object.assign({}, SPEC[name], {topic: SPEC[name].topic.concat([['', 1000]])});
+  const r = readQuestion(q, TYPES, sp2, WORDS);
+  return {found: r.inputs.map((v,i)=> (r.sources[i] && !/^not found|^assumed/.test(r.sources[i])) ? v : null), where: r.sources.map(s=>/^not found|^assumed/.test(s)?'':s), pref: r.pref};
+}
+$('grid').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.tagName==='INPUT'){ e.preventDefault(); const ins=[...document.querySelectorAll('#grid input')]; const k=ins.indexOf(e.target); e.target.blur(); const nx=document.querySelectorAll('#grid input')[k+1]; if(nx) nx.focus(); } });
+$('tabs').addEventListener('click', e=>{ const b=e.target.closest('[data-tab]'); if(b){ cur=+b.dataset.tab; selRef=null; view={kind:'qr'}; showView(); return; } const w=e.target.closest('[data-ws]'); if(w){ view={kind:'wb', si:+w.dataset.ws}; wsel=null; showView(); } });
+headRows();
+$('q').addEventListener('input', ()=>{ clearTimeout(quickTimer); clearTimeout(deepTimer); quickTimer=setTimeout(quick,250); deepTimer=setTimeout(deepRead,1400); setStatus('Calculating…'); });
+$('clear').addEventListener('click', ()=>{ closeMenus(); view={kind:'qr'}; $('g').hidden=false; $('w').hidden=true; $('q').value=''; parts=[blankPart(TYPES.findIndex(t=>t.name==='Bonds: price from yield')+1)]; parts[0].confident=false; cur=0; selRef='B4'; render(); setStatus('Ready'); $('q').focus(); });
+const samples = [...MIDTERM.map(m=>({label:`Midterm Q${m.n}`, q:m.q})), ...TYPES.map(t=>({label:t.name, q:t.q.replace(/\s*\((Midterm|Lecture|Final|Class)[^)]*\)\s*$/,'')}))];
+$('sample').innerHTML = '<option value="">Load a sample question…</option>' + samples.map((s,i)=>`<option value="${i}">${esc(s.label)}</option>`).join('');
+$('sample').addEventListener('change', e=>{ const s=samples[+e.target.value]; if(!s) return; $('q').value=s.q; quick(); clearTimeout(deepTimer); deepTimer=setTimeout(deepRead,300); e.target.value=''; });
+function setStatus(t){ $('status').textContent = t; }
+function quick(){ const q=$('q').value; if(!q.trim()){ setStatus('Ready'); return; } const P = partFromReader(q); P.detected = P.tid; parts=[P]; cur=0; selRef=null; if(view.kind!=='qr'){ view={kind:'qr'}; $('g').hidden=false; $('w').hidden=true; } render(); setStatus(deep?'Calculating…':'Ready'); }
+
+// ---------- deeper reading, used automatically when the page can reach it ----------
+const CATALOG = TYPES.map(t=>`${t.id}. ${t.name} | inputs: ${t.special==='scen'?'(none; use scenarios)':t.inputs.map(i=>i.label).join('; ')}${t.special==='cf'?' | plus cashflows years 0..10':''} | outputs: ${t.outputs.map((o,k)=>`${k+1}=${o.label}`).join('; ')}`).join('\n');
+function promptFor(q){
+  return `You read finance exam questions (Foundations of Finance, Lectures 1–22: time value of money, bonds, stocks, capital budgeting, risk and portfolios, CAPM, cost of capital, market efficiency, capital structure, payout, options) and map them onto fixed calculators. You do not compute final answers.
+
+CALCULATORS (id. name | inputs in order | outputs):
+${CATALOG}
+
+QUESTION:
+"""${q}"""
+
+Return ONLY JSON:
+{"parts":[{"label":"short label such as (a) or Stock X","topic_id":<id>,"inputs":[numbers in the exact input order, or null if not given],"input_sources":["the few words of the question the value came from"],"cashflows":[11 numbers, only for the cash-flow-table calculator],"scenarios":[{"name":"","p":0,"x":0,"y":0}],"answer_output":<1-based output that answers this part>,"asked":"what this part asks, a few words"}],
+"second_topic_id":<id or null>,
+"choices":[{"letter":"a","value":<number or null>,"text":"option text"}],
+"notes":"",
+"direct_answer":""}
+
+RULES: rates and percentages as decimals (6% → 0.06); money as plain numbers in the question's units; years and counts as numbers; time in years (20 weeks = 0.3846). Symbols: Rf = risk-free rate, E[RM] = expected market return, β = beta, σ = standard deviation. One part per sub-question or per company. A value not stated in the question: null (standard defaults are applied by the sheet). Multiple choice: each option's numeric value (negative for "decreases"), null if not a number. If no calculator fits, "parts":[] and a short worked solution in direct_answer.`;
+}
+async function deepRead(){
+  const q = $('q').value.trim();
+  if(!deep || q.length < 25 || q === lastDeepQ){ if(!deep) setStatus('Ready'); return; }
+  const my = ++reqId; lastDeepQ = q; setStatus('Calculating…');
+  try{
+    const res = await deep.json(promptFor(q), {modelTier:'default'});
+    if(my !== reqId || $('q').value.trim() !== q) return;
+    const ps = Array.isArray(res?.parts) ? res.parts : [];
+    const choices = Array.isArray(res?.choices) ? res.choices.map(c=>({letter:String(c.letter||'').slice(0,2), value:(typeof c.value==='number')?c.value:null, text:String(c.text||'').slice(0,60)})) : [];
+    const kw = readQuestion(q, TYPES, SPEC, WORDS);
+    const np = [];
+    ps.forEach((p,k)=>{ const tid = Number(p.topic_id); if(!(tid>=1 && tid<=TYPES.length)) return;
+      const ty = TYPES[tid-1]; const P = blankPart(tid, ps.length>1 ? String(p.label||`Part ${k+1}`).slice(0,24) : 'Question Reader');
+      ty.inputs.forEach((inp,i)=>{ const raw=p.inputs?.[i]; const v=Number(raw); if(raw!==null && raw!==undefined && raw!=='' && isFinite(v)){ P.found[i]=v; P.where[i]=String(p.input_sources?.[i]||'').slice(0,120); } });
+      if(ty.special==='cf' && Array.isArray(p.cashflows)) P.cf = Array.from({length:11},(_,t)=>Number(p.cashflows[t])||0);
+      if(ty.special==='scen' && Array.isArray(p.scenarios)) P.sc = Array.from({length:5},(_,t)=>{const s=p.scenarios[t]||{}; return {n:String(s.name||`Scenario ${t+1}`).slice(0,20),p:+s.p||0,x:+s.x||0,y:+s.y||0};});
+      P.pref = Math.min(Math.max(parseInt(p.answer_output)||1,1), ty.outputs.length);
+      P.asked = String(p.asked||kw.asked).slice(0,300); P.choices = choices.length ? choices : kw.choices; P.numbers = kw.numbers;
+      const s2 = Number(res?.second_topic_id); P.second = (s2>=1 && s2<=TYPES.length && s2!==tid) ? s2 : (kw.tid!==tid ? kw.tid : kw.second);
+      P.detected = tid; P.confident = true; P.notes = String(res?.notes||'').slice(0,300);
+      np.push(P); });
+    if(np.length){ parts = np; cur = 0; selRef = null; render(); }
+    else if(res?.direct_answer){ parts[cur].direct = String(res.direct_answer).slice(0,1500); render(); }
+  }catch(err){ if(err?.code==='not_granted') deep = null; }
+  setStatus('Ready');
+}
+
+// ---------- start ----------
+parts = [blankPart(TYPES.findIndex(t=>t.name==='Bonds: price from yield')+1)]; parts[0].confident = false;
+render();
+getWb().then(rec=>{ if(rec && rec.buf){ openWorkbook(rec.buf, rec.name, false).then(()=>{ view={kind:'qr'}; showView(); setStatus(`Ready · ${rec.name} is open in the tabs below`); }); } });
+(async()=>{ try{ deep = window.claude && window.claude.use ? await window.claude.use('sample') : null; }catch(e){ deep = null; } })();
+}
+</script>
+</body>
+</html>
